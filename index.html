@@ -8,13 +8,13 @@
   <meta property="og:title" content="Nik Web Designer" />
   <meta property="og:description" content="Landing pages y sitios web a medida. Compra o renta mensual." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/nik3.webp" />
+  <meta property="og:image" content="assets/nik4.webp" />
   <meta name="theme-color" content="#0a0a0a" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='900' font-size='20' fill='white' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="assets/nik3.webp" />
+  <link rel="preload" as="image" href="assets/nik4.webp" />
   <style>
     :root {
       --ink: #0a0a0a;
@@ -70,7 +70,7 @@
     .hero { position: relative; min-height: 100svh; max-height: 1000px; overflow: hidden; background: var(--paper); }
     .hero-word { position: absolute; z-index: 1; left: 50%; top: 22%; transform: translateX(-50%); margin: 0; display: flex; gap: .3em; white-space: nowrap; font-weight: 900; font-size: clamp(100px, 18.5vw, 300px); line-height: .78; letter-spacing: -.06em; user-select: none; pointer-events: none; }
     .hero-word .outline { color: transparent; -webkit-text-stroke: 2px var(--ink); }
-    .hero-photo { position: absolute; z-index: 2; left: 50%; bottom: 0; transform: translateX(-50%); height: 74%; width: auto; max-width: none; filter: grayscale(1) contrast(1.05); -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%); }
+    .hero-photo { position: absolute; z-index: 2; left: 50%; bottom: 0; transform: translateX(-50%); height: 74%; width: auto; max-width: none; filter: grayscale(1) contrast(1.05); }
     .hero-top { position: relative; z-index: 3; display: flex; justify-content: space-between; gap: 24px; padding-top: 104px; }
     .hero-top p { margin: 0; max-width: 270px; line-height: 1.6; }
     .hero-top .clock { text-align: right; }
@@ -90,8 +90,8 @@
       .hero-top { order: 0; width: 100%; padding-top: 92px; }
       .hero-top .clock { display: none; }
       .hero-word { top: 165px; font-size: 22vw; gap: .2em; }
-      .hero-photo { order: 1; position: relative; left: auto; transform: none; width: 82%; max-width: none; height: auto; margin: 40px auto 0; }
-      .hero-bottom { order: 2; position: relative; bottom: auto; margin-top: -90px; }
+      .hero-photo { order: 1; position: relative; left: auto; transform: none; width: 104%; max-width: none; height: auto; margin: 0 0 0 -2%; }
+      .hero-bottom { order: 2; position: relative; bottom: auto; margin-top: -40px; }
       .hero-bottom .wrap { flex-direction: column; align-items: stretch; }
       .hero-card { width: 100%; }
       .hero h2 { font-size: 40px; }
@@ -108,6 +108,7 @@
     section { scroll-margin-top: 68px; }
     .sec { padding: clamp(72px, 10vw, 128px) 0; }
     .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 48px; }
+    .sec-head .mono, .contact .mono:first-child { font-size: 15px; font-weight: 500; letter-spacing: .05em; }
     .sec-head h2 { margin: 8px 0 0; font-weight: 900; font-size: clamp(40px, 6vw, 84px); line-height: .9; letter-spacing: -.05em; text-transform: uppercase; }
     .sec-head p { margin: 0; max-width: 380px; color: var(--mute); }
     .dark { background: var(--ink); color: var(--paper); }
@@ -196,6 +197,8 @@
     .price small { font-size: .3em; font-weight: 600; letter-spacing: 0; margin-left: 6px; }
     .price-alt { margin: 0; font-family: var(--mono); font-size: 13px; color: var(--mute); }
     .plan--dark .price-alt { color: var(--dark-mute); }
+    .price-or { margin: 6px 0 2px; color: var(--mute); font-size: 13px; }
+    .price-usd { margin: 0 0 4px; }
     .plan ul { list-style: none; margin: 28px 0 32px; padding: 0; display: grid; gap: 12px; }
     .plan li { display: flex; gap: 12px; font-size: 15.5px; }
     .plan li::before { content: '→'; font-weight: 700; }
@@ -273,11 +276,11 @@
     <!-- ===== HERO ===== -->
     <section class="hero" id="inicio">
       <p class="hero-word" aria-hidden="true"><span>NIK</span><span class="outline">WEB</span></p>
-      <!-- Foto: reemplazar assets/nik3.webp (fondo transparente) -->
-      <img class="hero-photo" src="assets/nik3.webp" alt="Nik, diseñador web" width="1100" height="1181" fetchpriority="high" />
+      <!-- Foto: reemplazar assets/nik4.webp (fondo transparente) -->
+      <img class="hero-photo" src="assets/nik4.webp" alt="Nik, diseñador web" width="1300" height="1092" fetchpriority="high" />
 
       <div class="wrap hero-top">
-        <p class="mono">Diseño landing pages<br />que convierten visitas<br />en clientes.</p>
+        <p class="mono">Nik — Diseñador web<br />Webs simples, rápidas<br />y pensadas para vender.</p>
         <p class="mono clock"><span>Buenos Aires</span><br /><span id="clock">—</span></p>
       </div>
 
@@ -298,8 +301,8 @@
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>Landing pages</span><span>Sitios web</span><span>Mantenimiento mensual</span><span>Web apps</span><span>Sistemas a medida</span><span>E-commerce</span>
-        <span>Landing pages</span><span>Sitios web</span><span>Mantenimiento mensual</span><span>Web apps</span><span>Sistemas a medida</span><span>E-commerce</span>
+        <span>Landing pages</span><span>Mantenimiento mensual</span><span>Sitios institucionales</span><span>Apps</span><span>Sistemas</span><span>Proyectos personalizados</span>
+        <span>Landing pages</span><span>Mantenimiento mensual</span><span>Sitios institucionales</span><span>Apps</span><span>Sistemas</span><span>Proyectos personalizados</span>
       </div>
     </div>
 
@@ -308,7 +311,7 @@
       <div class="wrap">
         <div class="sec-head reveal">
           <div><span class="mono">(01) — Qué hago</span><h2>Servicios</h2></div>
-          <p>Hoy me enfoco en landing pages y sitios web. Pronto suman apps y sistemas a medida.</p>
+          <p>Hoy me enfoco en landing pages y su mantenimiento. Pronto suman sitios institucionales, apps, sistemas y proyectos personalizados.</p>
         </div>
         <div class="services reveal">
           <article class="service">
@@ -321,14 +324,6 @@
           </article>
           <article class="service">
             <div class="service-top">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
-              <span class="badge badge--on">Disponible</span>
-            </div>
-            <h3>Sitios web</h3>
-            <p>Varias secciones para presentar tu marca, tus productos o tu catálogo completo.</p>
-          </article>
-          <article class="service">
-            <div class="service-top">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/><path d="M12 8v4l3 2"/></svg>
               <span class="badge badge--on">Disponible</span>
             </div>
@@ -337,10 +332,18 @@
           </article>
           <article class="service soon">
             <div class="service-top">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+              <span class="badge badge--soon">Próximamente</span>
+            </div>
+            <h3>Sitio web institucional</h3>
+            <p>Varias secciones para presentar tu empresa, tu equipo y lo que hacés.</p>
+          </article>
+          <article class="service soon">
+            <div class="service-top">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
               <span class="badge badge--soon">Próximamente</span>
             </div>
-            <h3>Web Apps</h3>
+            <h3>Apps</h3>
             <p>Herramientas con paneles, usuarios y funciones reales para tu negocio.</p>
           </article>
           <article class="service soon">
@@ -348,16 +351,16 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v13c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-13M4 12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5"/></svg>
               <span class="badge badge--soon">Próximamente</span>
             </div>
-            <h3>Sistemas a medida</h3>
+            <h3>Sistemas</h3>
             <p>Turnos, stock, pedidos o gestión interna, pensados para cómo trabajás vos.</p>
           </article>
           <article class="service soon">
             <div class="service-top">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4h2l2.4 11h11.2L21 7H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9.3l-4.5 3.9 1.4 5.8L12 16l-4.9 3 1.4-5.8L4 9.3l5.8-.7z"/></svg>
               <span class="badge badge--soon">Próximamente</span>
             </div>
-            <h3>E-commerce</h3>
-            <p>Tienda online con carrito, medios de pago y gestión de productos.</p>
+            <h3>Personalizado</h3>
+            <p>¿Tenés una idea que no entra en ninguna categoría? La armamos a tu medida.</p>
           </article>
         </div>
       </div>
@@ -415,7 +418,8 @@
             <h3>Landing Page</h3>
             <p class="plan-sub">Pagás una vez y la página es tuya.</p>
             <p class="price">ARS 400.000</p>
-            <p class="price-alt">o USD 250</p>
+            <p class="price-or mono">o</p>
+            <p class="price price-usd">USD 250</p>
             <ul>
               <li>Diseño a medida de tu marca</li>
               <li>Adaptada a celular, tablet y PC</li>
@@ -467,7 +471,9 @@
           <h2>¿Hablamos?</h2>
           <p class="contact-lead">Contame qué necesitás y te respondo con una propuesta. Sin vueltas.</p>
           <div class="direct" id="direct">
-            <a href="mailto:nicoytata@gmail.com" id="mail-link"><span><small>Email</small><strong>nicoytata@gmail.com</strong></span><span class="arrow" aria-hidden="true">↗</span></a>
+            <a href="mailto:Nicorts69@hotmail.com" id="mail-link"><span><small>Email</small><strong>Nicorts69@hotmail.com</strong></span><span class="arrow" aria-hidden="true">↗</span></a>
+            <a href="https://www.instagram.com/nikou_777_/" target="_blank" rel="noopener"><span><small>Instagram</small><strong>@nikou_777_</strong></span><span class="arrow" aria-hidden="true">↗</span></a>
+            <a href="https://www.tiktok.com/@eln1c0s" target="_blank" rel="noopener"><span><small>TikTok</small><strong>@eln1c0s</strong></span><span class="arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
 
@@ -479,7 +485,8 @@
             <select id="f-plan" name="plan">
               <option>Landing — compra</option>
               <option>Landing — renta mensual</option>
-              <option>Sitio web</option>
+              <option>Sitio web institucional</option>
+              <option>Proyecto personalizado</option>
               <option>Todavía no sé, quiero asesoramiento</option>
             </select>
           </div>
@@ -496,6 +503,7 @@
       <a href="#inicio" class="logo"><span class="logo-mark">N</span>NIK WEB DESIGNER</a>
       <nav aria-label="Pie de página">
         <a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#precios">Precios</a><a href="#contacto">Contacto</a>
+        <a href="https://www.instagram.com/nikou_777_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@eln1c0s" target="_blank" rel="noopener">TikTok</a>
       </nav>
       <span class="mono">© 2026 — Hecho a mano en Argentina</span>
     </div>
@@ -506,7 +514,7 @@
     // Tu número de WhatsApp con código de país, sin + ni espacios (ej: 5491123456789).
     // Mientras esté vacío, el botón de WhatsApp no aparece y el formulario usa email.
     const WHATSAPP = '';
-    const EMAIL = 'nicoytata@gmail.com';
+    const EMAIL = 'Nicorts69@hotmail.com';
 
     // Para agregar un trabajo: sumá un objeto acá y su captura en assets/proyectos/.
     // "cat" define los filtros (se crean solos).
