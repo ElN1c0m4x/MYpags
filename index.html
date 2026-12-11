@@ -113,8 +113,19 @@
       .hero h2 { font-size: 40px; }
     }
 
+    /* sombra diagonal: oscura abajo a la derecha, se desvanece hacia arriba a la izquierda */
+    @media (min-width: 861px) {
+      .hero::before { content: ''; position: absolute; z-index: 0; inset: 0; pointer-events: none;
+        background: linear-gradient(to top left, rgba(10,10,10,.92) 0%, rgba(10,10,10,.6) 22%, rgba(10,10,10,.18) 45%, transparent 62%); }
+      .hero::after { content: ''; position: absolute; z-index: 0; inset: 0; pointer-events: none; opacity: .35;
+        background: repeating-linear-gradient(135deg, rgba(255,255,255,.22) 0 1px, transparent 1px 14px);
+        -webkit-mask-image: linear-gradient(to top left, #000 0%, rgba(0,0,0,.4) 30%, transparent 55%);
+        mask-image: linear-gradient(to top left, #000 0%, rgba(0,0,0,.4) 30%, transparent 55%); }
+      .hero-top .clock { color: var(--ink); }
+    }
+
     /* contorno blanco en los títulos: el código del fondo no toca las letras */
-    .hero-word span { text-shadow: 0.035em 0.000em 0 #fff, 0.032em 0.013em 0 #fff, 0.025em 0.025em 0 #fff, 0.013em 0.032em 0 #fff, 0.000em 0.035em 0 #fff, -0.013em 0.032em 0 #fff, -0.025em 0.025em 0 #fff, -0.032em 0.013em 0 #fff, -0.035em 0.000em 0 #fff, -0.032em -0.013em 0 #fff, -0.025em -0.025em 0 #fff, -0.013em -0.032em 0 #fff, -0.000em -0.035em 0 #fff, 0.013em -0.032em 0 #fff, 0.025em -0.025em 0 #fff, 0.032em -0.013em 0 #fff; }
+    .hero-word span:first-child { text-shadow: 0.035em 0.000em 0 #fff, 0.032em 0.013em 0 #fff, 0.025em 0.025em 0 #fff, 0.013em 0.032em 0 #fff, 0.000em 0.035em 0 #fff, -0.013em 0.032em 0 #fff, -0.025em 0.025em 0 #fff, -0.032em 0.013em 0 #fff, -0.035em 0.000em 0 #fff, -0.032em -0.013em 0 #fff, -0.025em -0.025em 0 #fff, -0.013em -0.032em 0 #fff, -0.000em -0.035em 0 #fff, 0.013em -0.032em 0 #fff, 0.025em -0.025em 0 #fff, 0.032em -0.013em 0 #fff; }
     .nav .logo { text-shadow: 0.220em 0.000em 0 #fff, 0.203em 0.084em 0 #fff, 0.156em 0.156em 0 #fff, 0.084em 0.203em 0 #fff, 0.000em 0.220em 0 #fff, -0.084em 0.203em 0 #fff, -0.156em 0.156em 0 #fff, -0.203em 0.084em 0 #fff, -0.220em 0.000em 0 #fff, -0.203em -0.084em 0 #fff, -0.156em -0.156em 0 #fff, -0.084em -0.203em 0 #fff, -0.000em -0.220em 0 #fff, 0.084em -0.203em 0 #fff, 0.156em -0.156em 0 #fff, 0.203em -0.084em 0 #fff; }
     .nav .logo-mark { box-shadow: 0 0 0 5px #fff; text-shadow: none; }
     .hero h2 span:not(.inv) { text-shadow: 0.090em 0.000em 0 #fff, 0.083em 0.034em 0 #fff, 0.064em 0.064em 0 #fff, 0.034em 0.083em 0 #fff, 0.000em 0.090em 0 #fff, -0.034em 0.083em 0 #fff, -0.064em 0.064em 0 #fff, -0.083em 0.034em 0 #fff, -0.090em 0.000em 0 #fff, -0.083em -0.034em 0 #fff, -0.064em -0.064em 0 #fff, -0.034em -0.083em 0 #fff, -0.000em -0.090em 0 #fff, 0.034em -0.083em 0 #fff, 0.064em -0.064em 0 #fff, 0.083em -0.034em 0 #fff; }
