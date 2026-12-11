@@ -6,9 +6,9 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Nik Web Designer — Landing pages que convierten visitas en clientes</title>
-  <meta name="description" content="Diseño y desarrollo landing pages y sitios web a medida. Comprala por pago único o rentala por mes con mantenimiento incluido." />
+  <meta name="description" content="Diseño y desarrollo landing pages y sitios web a medida. Pago único y la página es tuya." />
   <meta property="og:title" content="Nik Web Designer" />
-  <meta property="og:description" content="Landing pages y sitios web a medida. Compra o renta mensual." />
+  <meta property="og:description" content="Landing pages y sitios web a medida." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://eln1c0m4x.github.io/MYpags/assets/nik4.webp" />
   <meta property="og:url" content="https://eln1c0m4x.github.io/MYpags/" />
@@ -226,15 +226,13 @@
     .plan li::before { content: '→'; font-weight: 700; }
     .plan li.own { font-weight: 700; }
     .plan .btn { margin-top: auto; justify-content: space-between; }
-    .compare { margin-top: 20px; border: 1.5px solid var(--ink); overflow-x: auto; }
-    .compare table { width: 100%; border-collapse: collapse; min-width: 560px; }
-    .compare th, .compare td { text-align: left; padding: 15px 20px; border-bottom: 1px solid var(--line); font-size: 15px; }
-    .compare thead th { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; background: var(--soft); }
-    .compare tbody th { font-weight: 600; color: var(--mute); width: 28%; }
-    .compare tr:last-child > * { border-bottom: 0; }
     .note { margin: 18px 0 0; color: var(--mute); font-size: 14px; }
     .note strong { color: var(--ink); }
-    @media (max-width: 820px) { .plans { grid-template-columns: 1fr; } }
+    .plans:has(> .plan:only-child) { grid-template-columns: 1fr; }
+    .plan--wide { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(32px, 6vw, 80px); align-items: end; }
+    .plan--wide .plan-side { display: flex; flex-direction: column; }
+    .plan--wide ul { margin-top: 0; }
+    @media (max-width: 820px) { .plans { grid-template-columns: 1fr; } .plan--wide { grid-template-columns: 1fr; } .plan--wide ul { margin-top: 28px; } }
 
     /* contacto */
     .contact { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 6vw, 80px); }
@@ -301,27 +299,6 @@
       .btn, .chip, .plan, .logo-mark, .arrow, .arrow > i, .direct a > span:first-child, .service svg { transition: none !important; animation: none !important; transform: none !important; }
       .ripple { display: none; }
     }
-
-    /* ---------- fondo de código que se escribe al scrollear ---------- */
-    body { position: relative; }
-    .codebg { position: absolute; z-index: 0; top: 0; left: 0; width: 50%; pointer-events: none; user-select: none; overflow: hidden;
-      color: #fff; mix-blend-mode: difference; opacity: .35; font-family: var(--mono); font-size: 15px; line-height: 1; }
-    .cl { position: absolute; left: 16px; display: flex; white-space: pre; }
-    .cl .ln { width: 4ch; margin-right: 2ch; text-align: right; opacity: 0; transition: opacity .2s var(--d, 0ms); }
-    .cl .tx { display: block; overflow: hidden; width: 0; max-width: var(--max, none);
-      transition: width calc(var(--n) * 22ms) steps(var(--n)) var(--d, 0ms); }
-    .cl.on .ln { opacity: 1; }
-    .cl.on .tx { width: calc(var(--n) * 1ch + 2px); }
-    .cl.inst .ln, .cl.inst .tx { transition: none; }
-    .cl.cur .tx { border-right: 2px solid currentColor; animation: caret .8s steps(1) infinite; }
-    @keyframes caret { 50% { border-right-color: transparent; } }
-    .sec > .wrap, .marquee-track, .foot .wrap { position: relative; z-index: 1; }
-    /* las tarjetas tapan el código que pasa por detrás */
-    .plan, .compare { background: var(--paper); }
-    .plan--dark { background: var(--ink); }
-    .direct a { background: var(--ink); }
-    @media (max-width: 860px) { .codebg { width: 100%; font-size: 12px; } }
-    @media (prefers-reduced-motion: reduce) { .cl .tx, .cl .ln { transition: none; } .cl.cur .tx { animation: none; } }
 
     /* animación de entrada */
     .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
@@ -407,7 +384,7 @@
               <span class="badge badge--on">Disponible</span>
             </div>
             <h3>Mantenimiento mensual</h3>
-            <p>Rentás tu página por mes y yo me encargo de que siga online y funcionando.</p>
+            <p>Me encargo de que tu página siga online, actualizada y funcionando.</p>
           </article>
           <article class="service soon">
             <div class="service-top">
@@ -468,7 +445,7 @@
           <div class="step"><span class="mono">Paso 01</span><h3>Charlamos</h3><p>Me contás tu negocio, tu público y qué querés lograr.</p></div>
           <div class="step"><span class="mono">Paso 02</span><h3>Diseño</h3><p>Te muestro una propuesta visual y la ajustamos juntos.</p></div>
           <div class="step"><span class="mono">Paso 03</span><h3>Desarrollo</h3><p>La construyo rápida, adaptada a celular y lista para vender.</p></div>
-          <div class="step"><span class="mono">Paso 04</span><h3>Online</h3><p>La publico y te acompaño. En renta, la mantengo yo cada mes.</p></div>
+          <div class="step"><span class="mono">Paso 04</span><h3>Online</h3><p>La publico y te acompaño en el arranque para que todo funcione.</p></div>
         </div>
       </div>
     </section>
@@ -478,57 +455,34 @@
       <div class="wrap">
         <div class="sec-head reveal">
           <div><span class="mono">(04) — Planes</span><h2>Precios</h2></div>
-          <p>Dos formas de tener tu landing: la comprás y es tuya, o la rentás por mes y yo me ocupo de todo.</p>
+          <p>Un precio claro, sin letra chica: pagás una vez y la landing es tuya.</p>
         </div>
 
         <div class="plans reveal">
-          <article class="plan">
-            <div class="plan-top"><span class="mono">Pago único</span><span class="badge">Compra</span></div>
-            <h3>Landing Page</h3>
-            <p class="plan-sub">Pagás una vez y la página es tuya.</p>
-            <p class="price">ARS 400.000</p>
-            <p class="price-or mono">o</p>
-            <p class="price price-usd">USD 250</p>
-            <ul>
-              <li>Diseño a medida de tu marca</li>
-              <li>Adaptada a celular, tablet y PC</li>
-              <li>Botón directo a tu WhatsApp</li>
-              <li>Publicada y lista para compartir</li>
-              <li class="own">La página es 100% tuya</li>
-            </ul>
-            <a href="#contacto" class="btn" data-plan="Landing — compra">Quiero comprarla <span class="arrow" aria-hidden="true"><i>↗</i></span></a>
-          </article>
-
-          <article class="plan plan--dark">
-            <div class="plan-top"><span class="mono">Mensual</span><span class="badge badge--on">Renta</span></div>
-            <h3>Landing en renta</h3>
-            <p class="plan-sub">Sin pagar la página completa: la usás mientras la rentás.</p>
-            <p class="price">USD 50<small>/ mes</small></p>
-            <p class="price-alt">Mantenimiento continuo incluido</p>
-            <ul>
-              <li>La misma landing a medida</li>
-              <li>Yo la mantengo online y funcionando</li>
-              <li>Soporte técnico todos los meses</li>
-              <li>Podés pasarte a la compra cuando quieras</li>
-              <li class="own">La página sigue siendo mía: la rentás, no la comprás</li>
-            </ul>
-            <a href="#contacto" class="btn btn--light" data-plan="Landing — renta mensual">Quiero rentarla <span class="arrow" aria-hidden="true"><i>↗</i></span></a>
+          <article class="plan plan--wide">
+            <div class="plan-main">
+              <div class="plan-top"><span class="mono">Pago único</span><span class="badge">Compra</span></div>
+              <h3>Landing Page</h3>
+              <p class="plan-sub">Pagás una vez y la página es tuya.</p>
+              <p class="price">ARS 400.000</p>
+              <p class="price-or mono">o</p>
+              <p class="price price-usd">USD 250</p>
+            </div>
+            <div class="plan-side">
+              <ul>
+                <li>Diseño a medida de tu marca</li>
+                <li>Adaptada a celular, tablet y PC</li>
+                <li>Botón directo a tu WhatsApp</li>
+                <li>Publicada y lista para compartir</li>
+                <li>Mantenimiento opcional, se cotiza aparte</li>
+                <li class="own">La página es 100% tuya</li>
+              </ul>
+              <a href="#contacto" class="btn" data-plan="Landing — compra">Quiero mi landing <span class="arrow" aria-hidden="true"><i>↗</i></span></a>
+            </div>
           </article>
         </div>
 
-        <div class="compare reveal">
-          <table>
-            <caption class="sr-only">Comparación entre comprar y rentar</caption>
-            <thead><tr><th scope="col">¿Comprar o rentar?</th><th scope="col">Compra</th><th scope="col">Renta mensual</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Pago</th><td>Único: ARS 400.000 / USD 250</td><td>USD 50 por mes</td></tr>
-              <tr><th scope="row">Dueño de la página</th><td>Vos</td><td>Nik</td></tr>
-              <tr><th scope="row">Mantenimiento</th><td>Opcional, se cotiza aparte</td><td>Incluido</td></tr>
-              <tr><th scope="row">Modificaciones y extras</th><td>Se cotizan aparte</td><td>Se cotizan aparte</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="note"><strong>Modificaciones y extras</strong> (secciones nuevas, cambios de diseño, funciones adicionales) se cotizan aparte en los dos planes.</p>
+        <p class="note"><strong>Modificaciones y extras</strong> (secciones nuevas, cambios de diseño, funciones adicionales) se cotizan aparte.</p>
       </div>
     </section>
 
@@ -553,7 +507,6 @@
             <label for="f-plan">Qué necesitás</label>
             <select id="f-plan" name="plan">
               <option>Landing — compra</option>
-              <option>Landing — renta mensual</option>
               <option>Sitio web institucional</option>
               <option>Proyecto personalizado</option>
               <option>Todavía no sé, quiero asesoramiento</option>
@@ -583,166 +536,6 @@
     </div>
   </footer>
 
-  <!-- Fondo de código: el proceso de una web, de la idea a la página final -->
-  <div class="codebg" id="codebg" aria-hidden="true"></div>
-  <script type="text/plain" id="codebg-src">
-// ================================================
-//  nik.web — de tu idea a tu página final
-// ================================================
-
-import { idea, diseño, código } from "nik/taller";
-import { hechoAMedida } from "nik/estilo";
-
-// 01 · la idea del cliente ------------------------
-const cliente = {
-  negocio: "tu marca",
-  objetivo: "conseguir más clientes",
-  publico: "gente que te está buscando",
-  estilo: hechoAMedida,
-};
-
-// 02 · descubrimiento ------------------------------
-async function charlar(cliente) {
-  const necesidades = await escuchar(cliente);
-  const competencia = await investigar(cliente.negocio);
-  return definirObjetivo(necesidades, competencia);
-}
-
-const plan = await charlar(cliente);
-
-// 03 · estructura de la página ---------------------
-const pagina = crearPagina({
-  idioma: "es-AR",
-  hechoAMedida: true,
-  secciones: [
-    "inicio",
-    "servicios",
-    "trabajos",
-    "proceso",
-    "precios",
-    "contacto",
-  ],
-});
-
-// 04 · inicio: la primera impresión ----------------
-pagina.inicio({
-  titulo: "De ideas simples a webs que venden.",
-  foto: "tu-marca.webp",
-  botones: ["Ver trabajos", "Pedir presupuesto"],
-});
-
-// 05 · servicios ----------------------------------
-pagina.servicios([
-  { nombre: "Landing Pages", estado: "disponible" },
-  { nombre: "Mantenimiento", estado: "disponible" },
-  { nombre: "Sitio institucional", estado: "pronto" },
-  { nombre: "Apps", estado: "pronto" },
-  { nombre: "Sistemas", estado: "pronto" },
-  { nombre: "Personalizado", estado: "pronto" },
-]);
-
-// 06 · diseño --------------------------------------
-pagina.estilo({
-  tipografia: ["Inter Tight", "JetBrains Mono"],
-  colores: ["#0a0a0a", "#ffffff"],
-  espacios: "generosos",
-  contraste: "alto",
-});
-
-/* 07 · responsive --------------------------------- */
-@media (max-width: 860px) {
-  .pagina { se-adapta: celular; }
-}
-@media (min-width: 861px) {
-  .pagina { se-adapta: tablet pc; }
-}
-
-<!-- 08 · maquetado ------------------------------- -->
-<header class="nav">inicio · servicios · precios</header>
-<main>
-  <section id="inicio">tu propuesta en 3 segundos</section>
-  <section id="servicios">lo que ofrecés</section>
-  <section id="trabajos">pruebas reales</section>
-  <section id="precios">claro y sin vueltas</section>
-  <section id="contacto">whatsapp · email</section>
-</main>
-
-// 09 · trabajos -----------------------------------
-for (const proyecto of portfolio) {
-  mostrar(proyecto.captura);
-  enlazar(proyecto.url);
-}
-
-// 10 · microinteracciones -------------------------
-boton.addEventListener("mouseenter", () => {
-  boton.animate({ transform: "scale(1.02)" });
-});
-
-boton.addEventListener("click", () => {
-  abrir("whatsapp", { mensaje: "Hola Nik!" });
-});
-
-// 11 · velocidad ----------------------------------
-optimizar({
-  imagenes: "webp",
-  carga: "diferida",
-  fuentes: "precargadas",
-  peso: "liviano",
-});
-
-// 12 · que te encuentren --------------------------
-pagina.seo({
-  titulo: cliente.negocio,
-  descripcion: plan.mensaje,
-  compartir: ["whatsapp", "instagram"],
-});
-
-// 13 · proceso ------------------------------------
-const pasos = ["charlamos", "diseño", "desarrollo", "online"];
-pasos.forEach((paso) => avanzar(paso));
-
-// 14 · revisión con el cliente --------------------
-while (!cliente.feliz) {
-  const cambios = await pedirOpinion(cliente);
-  ajustar(pagina, cambios);
-}
-
-// 15 · precios ------------------------------------
-const planes = {
-  compra: { pago: "único", dueño: "vos" },
-  renta: { pago: "mensual", mantenimiento: true },
-  extras: "se cotizan aparte",
-};
-
-// 16 · pruebas finales ----------------------------
-test("se ve bien en el celular", () => ok(pagina));
-test("los botones funcionan", () => ok(botones));
-test("carga rápido", () => ok(velocidad));
-
-// 17 · publicación --------------------------------
-await publicar(pagina, {
-  dominio: "tumarca.com",
-  https: true,
-});
-
-console.log("✓ tu página está online");
-
-// 18 · contacto -----------------------------------
-pagina.contacto({
-  whatsapp: true,
-  email: true,
-  redes: ["instagram", "tiktok"],
-});
-
-// 19 · mantenimiento ------------------------------
-setInterval(() => {
-  revisar(pagina);
-  actualizar(pagina);
-}, UN_MES);
-
-// 20 · resultado ----------------------------------
-export default pagina; // hecha a medida, lista para vender
-  </script>
 
   <script src="assets/app.js" defer></script>
 </body>
