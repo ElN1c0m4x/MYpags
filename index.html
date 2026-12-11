@@ -136,7 +136,7 @@
     .chip small { font-family: var(--mono); font-size: 11px; margin-left: 4px; opacity: .6; }
     .works { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 48px) clamp(20px, 3vw, 36px); }
     .work[hidden] { display: none; }
-    .work-view { position: relative; display: block; width: 100%; padding: 0; height: clamp(300px, 34vw, 440px); overflow: hidden; border: 1.5px solid var(--ink); background: var(--soft); cursor: zoom-in; }
+    .work-view { position: relative; display: block; width: 100%; padding: 0; height: clamp(300px, 34vw, 440px); overflow: hidden; border: 1.5px solid var(--ink); background: var(--soft); cursor: pointer; }
     .work-bar { position: absolute; z-index: 2; inset: 0 0 auto; height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: var(--ink); }
     .work-bar i { width: 8px; height: 8px; border-radius: 50%; border: 1.2px solid #777; }
     .work-view img { position: absolute; top: 30px; left: 0; width: 100%; transform: translateY(0); transition: transform 1s cubic-bezier(.4,0,.2,1); }
@@ -158,16 +158,6 @@
       .work-hint { opacity: 1; transform: none; }
     }
 
-    /* visor de proyecto */
-    .viewer { width: min(1100px, 94vw); height: 92vh; max-height: 92vh; padding: 0; border: 1.5px solid var(--ink); background: var(--paper); }
-    .viewer::backdrop { background: rgba(10,10,10,.82); }
-    .viewer[open] { display: flex; flex-direction: column; }
-    .viewer-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; background: var(--ink); color: var(--paper); }
-    .viewer-head strong { font-size: 18px; }
-    .viewer-head .actions { display: flex; gap: 8px; }
-    .viewer-head .btn { padding: 9px 14px; font-size: 13px; }
-    .viewer-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; background: var(--soft); }
-    .viewer-body img { width: 100%; }
 
     /* proceso */
     .steps { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1.5px solid var(--ink); }
@@ -377,16 +367,6 @@
       </div>
     </section>
 
-    <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
-      <div class="viewer-head">
-        <strong id="viewer-title"></strong>
-        <div class="actions">
-          <a id="viewer-link" class="btn btn--light" href="#" target="_blank" rel="noopener">Visitar sitio <span class="arrow" aria-hidden="true">↗</span></a>
-          <button id="viewer-close" class="btn btn--line-light" type="button" aria-label="Cerrar">✕</button>
-        </div>
-      </div>
-      <div class="viewer-body"><img id="viewer-img" alt="" /></div>
-    </dialog>
 
     <!-- ===== PROCESO ===== -->
     <section class="sec" id="proceso" style="background: var(--soft)">
@@ -513,7 +493,7 @@
     /* ===================== CONFIG ===================== */
     // Tu número de WhatsApp con código de país, sin + ni espacios (ej: 5491123456789).
     // Mientras esté vacío, el botón de WhatsApp no aparece y el formulario usa email.
-    const WHATSAPP = '';
+    const WHATSAPP = '5493329677182';
     const EMAIL = 'Nicorts69@hotmail.com';
 
     // Para agregar un trabajo: sumá un objeto acá y su captura en assets/proyectos/.
@@ -532,11 +512,11 @@
 
     worksEl.innerHTML = PROYECTOS.map((p, i) => `
       <article class="work reveal" data-cat="${esc(p.cat.join('|'))}">
-        <button class="work-view" type="button" data-i="${i}" aria-label="Ver ${esc(p.nombre)} completo">
+        <a class="work-view" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="Visitar ${esc(p.nombre)}">
           <span class="work-bar" aria-hidden="true"><i></i><i></i><i></i></span>
           <img src="${esc(p.img)}" alt="" loading="lazy" decoding="async" />
-          <span class="work-hint mono" aria-hidden="true">Ver página entera ↓</span>
-        </button>
+          <span class="work-hint mono" aria-hidden="true">Visitar sitio ↗</span>
+        </a>
         <div class="work-meta">
           <span class="work-num">${String(i + 1).padStart(2, '0')}</span>
           <h3>${esc(p.nombre)}</h3>
@@ -562,21 +542,6 @@
       const c = b.dataset.cat;
       worksEl.querySelectorAll('.work').forEach(w => { w.hidden = c !== 'Todos' && !w.dataset.cat.split('|').includes(c); });
     });
-
-    // Visor: clic en la captura abre el proyecto entero para scrollear
-    const viewer = document.getElementById('viewer');
-    worksEl.addEventListener('click', e => {
-      const v = e.target.closest('.work-view'); if (!v) return;
-      const p = PROYECTOS[v.dataset.i];
-      document.getElementById('viewer-title').textContent = p.nombre;
-      document.getElementById('viewer-link').href = p.url;
-      const im = document.getElementById('viewer-img');
-      im.src = p.img; im.alt = 'Captura completa de ' + p.nombre;
-      viewer.querySelector('.viewer-body').scrollTop = 0;
-      viewer.showModal();
-    });
-    document.getElementById('viewer-close').addEventListener('click', () => viewer.close());
-    viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
 
     /* ===================== CONTACTO ===================== */
     const direct = document.getElementById('direct');
