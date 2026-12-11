@@ -282,6 +282,19 @@
       .ripple { display: none; }
     }
 
+    /* ---------- fondo de código que se escribe al scrollear ---------- */
+    body { position: relative; }
+    .codebg { position: absolute; z-index: 0; top: 0; left: 0; width: 50%; pointer-events: none; user-select: none; overflow: hidden;
+      color: #fff; mix-blend-mode: difference; opacity: .3; font-family: var(--mono); font-size: 13px; line-height: 1.2; }
+    .cl { position: absolute; left: var(--pad); display: block; white-space: pre; overflow: hidden; width: 0;
+      transition: width calc(var(--n) * 22ms) steps(var(--n)); transition-delay: var(--d, 0ms); }
+    .cl.on { width: calc(var(--n) * 1ch + 2px); }
+    .cl.cur { border-right: 2px solid currentColor; animation: caret .8s steps(1) infinite; }
+    @keyframes caret { 50% { border-right-color: transparent; } }
+    .sec > .wrap, .marquee-track, .foot .wrap { position: relative; z-index: 1; }
+    @media (max-width: 860px) { .codebg { width: 100%; font-size: 11px; opacity: .13; } }
+    @media (prefers-reduced-motion: reduce) { .cl { transition: none; } .cl.cur { animation: none; } }
+
     /* animación de entrada */
     .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
     .js .reveal.in { opacity: 1; transform: none; }
@@ -537,6 +550,167 @@
     </div>
   </footer>
 
+  <!-- Fondo de código: el proceso de una web, de la idea a la página final -->
+  <div class="codebg" id="codebg" aria-hidden="true"></div>
+  <script type="text/plain" id="codebg-src">
+// ================================================
+//  nik.web — de tu idea a tu página final
+// ================================================
+
+import { idea, diseño, código } from "nik/taller";
+import { hechoAMedida } from "nik/estilo";
+
+// 01 · la idea del cliente ------------------------
+const cliente = {
+  negocio: "tu marca",
+  objetivo: "conseguir más clientes",
+  publico: "gente que te está buscando",
+  estilo: hechoAMedida,
+};
+
+// 02 · descubrimiento ------------------------------
+async function charlar(cliente) {
+  const necesidades = await escuchar(cliente);
+  const competencia = await investigar(cliente.negocio);
+  return definirObjetivo(necesidades, competencia);
+}
+
+const plan = await charlar(cliente);
+
+// 03 · estructura de la página ---------------------
+const pagina = crearPagina({
+  idioma: "es-AR",
+  hechoAMedida: true,
+  secciones: [
+    "inicio",
+    "servicios",
+    "trabajos",
+    "proceso",
+    "precios",
+    "contacto",
+  ],
+});
+
+// 04 · inicio: la primera impresión ----------------
+pagina.inicio({
+  titulo: "De ideas simples a webs que venden.",
+  foto: "tu-marca.webp",
+  botones: ["Ver trabajos", "Pedir presupuesto"],
+});
+
+// 05 · servicios ----------------------------------
+pagina.servicios([
+  { nombre: "Landing Pages", estado: "disponible" },
+  { nombre: "Mantenimiento", estado: "disponible" },
+  { nombre: "Sitio institucional", estado: "pronto" },
+  { nombre: "Apps", estado: "pronto" },
+  { nombre: "Sistemas", estado: "pronto" },
+  { nombre: "Personalizado", estado: "pronto" },
+]);
+
+// 06 · diseño --------------------------------------
+pagina.estilo({
+  tipografia: ["Inter Tight", "JetBrains Mono"],
+  colores: ["#0a0a0a", "#ffffff"],
+  espacios: "generosos",
+  contraste: "alto",
+});
+
+/* 07 · responsive --------------------------------- */
+@media (max-width: 860px) {
+  .pagina { se-adapta: celular; }
+}
+@media (min-width: 861px) {
+  .pagina { se-adapta: tablet pc; }
+}
+
+<!-- 08 · maquetado ------------------------------- -->
+<header class="nav">inicio · servicios · precios</header>
+<main>
+  <section id="inicio">tu propuesta en 3 segundos</section>
+  <section id="servicios">lo que ofrecés</section>
+  <section id="trabajos">pruebas reales</section>
+  <section id="precios">claro y sin vueltas</section>
+  <section id="contacto">whatsapp · email</section>
+</main>
+
+// 09 · trabajos -----------------------------------
+for (const proyecto of portfolio) {
+  mostrar(proyecto.captura);
+  enlazar(proyecto.url);
+}
+
+// 10 · microinteracciones -------------------------
+boton.addEventListener("mouseenter", () => {
+  boton.animate({ transform: "scale(1.02)" });
+});
+
+boton.addEventListener("click", () => {
+  abrir("whatsapp", { mensaje: "Hola Nik!" });
+});
+
+// 11 · velocidad ----------------------------------
+optimizar({
+  imagenes: "webp",
+  carga: "diferida",
+  fuentes: "precargadas",
+  peso: "liviano",
+});
+
+// 12 · que te encuentren --------------------------
+pagina.seo({
+  titulo: cliente.negocio,
+  descripcion: plan.mensaje,
+  compartir: ["whatsapp", "instagram"],
+});
+
+// 13 · proceso ------------------------------------
+const pasos = ["charlamos", "diseño", "desarrollo", "online"];
+pasos.forEach((paso) => avanzar(paso));
+
+// 14 · revisión con el cliente --------------------
+while (!cliente.feliz) {
+  const cambios = await pedirOpinion(cliente);
+  ajustar(pagina, cambios);
+}
+
+// 15 · precios ------------------------------------
+const planes = {
+  compra: { pago: "único", dueño: "vos" },
+  renta: { pago: "mensual", mantenimiento: true },
+  extras: "se cotizan aparte",
+};
+
+// 16 · pruebas finales ----------------------------
+test("se ve bien en el celular", () => ok(pagina));
+test("los botones funcionan", () => ok(botones));
+test("carga rápido", () => ok(velocidad));
+
+// 17 · publicación --------------------------------
+await publicar(pagina, {
+  dominio: "tumarca.com",
+  https: true,
+});
+
+console.log("✓ tu página está online");
+
+// 18 · contacto -----------------------------------
+pagina.contacto({
+  whatsapp: true,
+  email: true,
+  redes: ["instagram", "tiktok"],
+});
+
+// 19 · mantenimiento ------------------------------
+setInterval(() => {
+  revisar(pagina);
+  actualizar(pagina);
+}, UN_MES);
+
+// 20 · resultado ----------------------------------
+export default pagina; // hecha a medida, lista para vender
+  </script>
+
   <script>
     /* ===================== CONFIG ===================== */
     // Tu número de WhatsApp con código de país, sin + ni espacios (ej: 5491123456789).
@@ -640,6 +814,38 @@
         b.addEventListener('pointerleave', () => { b.style.removeProperty('--tx'); b.style.removeProperty('--ty'); });
       });
     }
+
+    // Fondo de código: cada línea se escribe cuando llega a la pantalla
+    (() => {
+      const box = document.getElementById('codebg');
+      const src = document.getElementById('codebg-src').textContent.replace(/^\n|\n\s*$/g, '').split('\n');
+      box.innerHTML = src.map(l => `<span class="cl" style="--n:${Math.max(1, [...l].length)}">${esc(l) || ' '}</span>`).join('');
+      const lines = [...box.children];
+      let tops = [], done = 0, last = null, ticking = false;
+      const layout = () => {
+        box.style.height = '0';
+        const H = document.documentElement.scrollHeight;
+        box.style.height = H + 'px';
+        const start = 200, step = (H - start - 60) / lines.length;
+        tops = lines.map((el, i) => { const y = Math.round(start + i * step); el.style.top = y + 'px'; return y; });
+        reveal();
+      };
+      const reveal = () => {
+        ticking = false;
+        const limit = scrollY + innerHeight * .92;
+        let k = 0;
+        while (done < lines.length && tops[done] < limit) {
+          const el = lines[done++];
+          el.style.setProperty('--d', (calm ? 0 : k++ * 90) + 'ms');
+          el.classList.add('on');
+          if (last) last.classList.remove('cur');
+          el.classList.add('cur'); last = el;
+        }
+      };
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(reveal); } }, { passive: true });
+      new ResizeObserver(layout).observe(document.body);
+      layout();
+    })();
 
     // Nav con fondo al scrollear
     const nav = document.getElementById('nav');
