@@ -1,4 +1,13 @@
 'use strict';
+/* ===================== APARICIÓN ===================== */
+// Va primero: si algo de más abajo fallara, las secciones igual se muestran.
+const revealAll = () => document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+addEventListener('error', revealAll);
+const io = 'IntersectionObserver' in window
+  ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 })
+  : null;
+if (io) document.querySelectorAll('.reveal').forEach(el => io.observe(el)); else revealAll();
+
 /* ===================== CONFIG ===================== */
 // Tu número de WhatsApp con código de país, sin + ni espacios (ej: 5491123456789).
 // Mientras esté vacío, el botón de WhatsApp no aparece y el formulario usa email.
@@ -108,6 +117,3 @@ const nav = document.getElementById('nav');
 const onScroll = () => nav.classList.toggle('scrolled', scrollY > 40);
 onScroll(); addEventListener('scroll', onScroll, { passive: true });
 
-// Aparición al entrar en pantalla
-const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
