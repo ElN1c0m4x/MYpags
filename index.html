@@ -124,11 +124,6 @@
       .hero-top .clock { color: var(--ink); }
     }
 
-    /* contorno blanco en los títulos: el código del fondo no toca las letras */
-    .hero-word span:first-child { text-shadow: 0.035em 0.000em 0 #fff, 0.032em 0.013em 0 #fff, 0.025em 0.025em 0 #fff, 0.013em 0.032em 0 #fff, 0.000em 0.035em 0 #fff, -0.013em 0.032em 0 #fff, -0.025em 0.025em 0 #fff, -0.032em 0.013em 0 #fff, -0.035em 0.000em 0 #fff, -0.032em -0.013em 0 #fff, -0.025em -0.025em 0 #fff, -0.013em -0.032em 0 #fff, -0.000em -0.035em 0 #fff, 0.013em -0.032em 0 #fff, 0.025em -0.025em 0 #fff, 0.032em -0.013em 0 #fff; }
-    .nav .logo { text-shadow: 0.220em 0.000em 0 #fff, 0.203em 0.084em 0 #fff, 0.156em 0.156em 0 #fff, 0.084em 0.203em 0 #fff, 0.000em 0.220em 0 #fff, -0.084em 0.203em 0 #fff, -0.156em 0.156em 0 #fff, -0.203em 0.084em 0 #fff, -0.220em 0.000em 0 #fff, -0.203em -0.084em 0 #fff, -0.156em -0.156em 0 #fff, -0.084em -0.203em 0 #fff, -0.000em -0.220em 0 #fff, 0.084em -0.203em 0 #fff, 0.156em -0.156em 0 #fff, 0.203em -0.084em 0 #fff; }
-    .nav .logo-mark { box-shadow: 0 0 0 5px #fff; text-shadow: none; }
-    .hero h2 span:not(.inv) { text-shadow: 0.090em 0.000em 0 #fff, 0.083em 0.034em 0 #fff, 0.064em 0.064em 0 #fff, 0.034em 0.083em 0 #fff, 0.000em 0.090em 0 #fff, -0.034em 0.083em 0 #fff, -0.064em 0.064em 0 #fff, -0.083em 0.034em 0 #fff, -0.090em 0.000em 0 #fff, -0.083em -0.034em 0 #fff, -0.064em -0.064em 0 #fff, -0.034em -0.083em 0 #fff, -0.000em -0.090em 0 #fff, 0.034em -0.083em 0 #fff, 0.064em -0.064em 0 #fff, 0.083em -0.034em 0 #fff; }
 
     /* ---------- marquee ---------- */
     .marquee { background: var(--ink); color: var(--paper); overflow: hidden; padding: 18px 0; }
@@ -306,7 +301,7 @@
     /* ---------- fondo de código que se escribe al scrollear ---------- */
     body { position: relative; }
     .codebg { position: absolute; z-index: 0; top: 0; left: 0; width: 50%; pointer-events: none; user-select: none; overflow: hidden;
-      color: #fff; mix-blend-mode: difference; opacity: .55; font-family: var(--mono); font-size: 15px; line-height: 1; }
+      color: #fff; mix-blend-mode: difference; opacity: .35; font-family: var(--mono); font-size: 15px; line-height: 1; }
     .cl { position: absolute; left: 16px; display: flex; white-space: pre; }
     .cl .ln { width: 4ch; margin-right: 2ch; text-align: right; opacity: 0; transition: opacity .2s var(--d, 0ms); }
     .cl .tx { display: block; overflow: hidden; width: 0; max-width: var(--max, none);
