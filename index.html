@@ -113,6 +113,12 @@
       .hero h2 { font-size: 40px; }
     }
 
+    /* contorno blanco en los títulos: el código del fondo no toca las letras */
+    .hero-word span { text-shadow: 0.035em 0.000em 0 #fff, 0.032em 0.013em 0 #fff, 0.025em 0.025em 0 #fff, 0.013em 0.032em 0 #fff, 0.000em 0.035em 0 #fff, -0.013em 0.032em 0 #fff, -0.025em 0.025em 0 #fff, -0.032em 0.013em 0 #fff, -0.035em 0.000em 0 #fff, -0.032em -0.013em 0 #fff, -0.025em -0.025em 0 #fff, -0.013em -0.032em 0 #fff, -0.000em -0.035em 0 #fff, 0.013em -0.032em 0 #fff, 0.025em -0.025em 0 #fff, 0.032em -0.013em 0 #fff; }
+    .nav .logo { text-shadow: 0.220em 0.000em 0 #fff, 0.203em 0.084em 0 #fff, 0.156em 0.156em 0 #fff, 0.084em 0.203em 0 #fff, 0.000em 0.220em 0 #fff, -0.084em 0.203em 0 #fff, -0.156em 0.156em 0 #fff, -0.203em 0.084em 0 #fff, -0.220em 0.000em 0 #fff, -0.203em -0.084em 0 #fff, -0.156em -0.156em 0 #fff, -0.084em -0.203em 0 #fff, -0.000em -0.220em 0 #fff, 0.084em -0.203em 0 #fff, 0.156em -0.156em 0 #fff, 0.203em -0.084em 0 #fff; }
+    .nav .logo-mark { box-shadow: 0 0 0 5px #fff; text-shadow: none; }
+    .hero h2 span:not(.inv) { text-shadow: 0.090em 0.000em 0 #fff, 0.083em 0.034em 0 #fff, 0.064em 0.064em 0 #fff, 0.034em 0.083em 0 #fff, 0.000em 0.090em 0 #fff, -0.034em 0.083em 0 #fff, -0.064em 0.064em 0 #fff, -0.083em 0.034em 0 #fff, -0.090em 0.000em 0 #fff, -0.083em -0.034em 0 #fff, -0.064em -0.064em 0 #fff, -0.034em -0.083em 0 #fff, -0.000em -0.090em 0 #fff, 0.034em -0.083em 0 #fff, 0.064em -0.064em 0 #fff, 0.083em -0.034em 0 #fff; }
+
     /* ---------- marquee ---------- */
     .marquee { background: var(--ink); color: var(--paper); overflow: hidden; padding: 18px 0; }
     .marquee-track { display: flex; width: max-content; animation: slide 28s linear infinite; }
@@ -249,10 +255,14 @@
     .foot a:hover { text-decoration: underline; }
     .foot .mono { color: var(--dark-mute); }
     .foot .logo-mark { background: var(--paper); color: var(--ink); }
+    .foot-legal { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px 24px; padding-top: 18px; border-top: 1px solid var(--dark-line); font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--dark-mute); }
+    .foot-legal a { color: var(--paper); }
+    .foot-legal span { margin-left: auto; }
+    @media (max-width: 700px) { .foot-legal span { margin-left: 0; } }
 
     /* ---------- microinteracciones ---------- */
-    .logo-mark { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
-    .logo:hover .logo-mark { transform: rotate(-90deg) scale(1.08); }
+    .logo-mark { transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+    .logo:hover .logo-mark { transform: rotate(360deg); }
     .chip { transition: background .25s, color .25s, transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
     .chip:hover { transform: translateY(-2px); box-shadow: 3px 3px 0 var(--ink); }
     .chip:active { transform: translateY(0) scale(.95); box-shadow: none; }
@@ -555,6 +565,11 @@
         <a href="https://www.instagram.com/nikou_777_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@eln1c0s" target="_blank" rel="noopener">TikTok</a>
       </nav>
       <span class="mono">© 2026 — Hecho a mano en Argentina</span>
+      <div class="foot-legal">
+        <a href="legal.html#terminos">Términos y condiciones</a>
+        <a href="legal.html#privacidad">Política de privacidad</a>
+        <span>Precios en ARS y USD · Modificaciones y extras se cotizan aparte</span>
+      </div>
     </div>
   </footer>
 
@@ -847,10 +862,11 @@ export default pagina; // hecha a medida, lista para vender
           for (const y of [r.top + scrollY, r.bottom + scrollY]) rects.push({ t: y - 3, b: y + 3, l: 0 });
         });
         // filas libres (con el ancho disponible antes del primer obstáculo)
-        // la línea 1 va en el espacio entre el texto de arriba y el título NIK WEB
-        const pr = document.querySelector('.hero-top p').getBoundingClientRect();
-        const wr = document.querySelector('.hero-word').getBoundingClientRect();
-        const start = Math.round((pr.bottom + wr.top) / 2 + scrollY - fs / 2);
+        // la línea 1 va arriba de todo, a la altura del menú (NIK · servicios · trabajos)
+        const nr = document.querySelector('.nav .wrap').getBoundingClientRect();
+        const start = Math.round(nr.top + nr.height / 2 - fs / 2);
+        const nl = document.querySelector('.nav-links').getBoundingClientRect();
+        if (nl.width) rects.push({ t: nr.top, b: nr.bottom, l: nl.left });
         const rows = [];
         for (let y = start; y + rowH < H - 20; y += rowH) {
           let room = half - textLeft - 16;
