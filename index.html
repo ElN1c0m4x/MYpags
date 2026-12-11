@@ -42,16 +42,28 @@
     .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-    /* ---------- botones ---------- */
-    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border: 1.5px solid var(--ink); font-weight: 700; font-size: 15px; cursor: pointer; background: var(--ink); color: var(--paper); transition: background .2s, color .2s, transform .2s; }
-    .btn:hover { background: var(--paper); color: var(--ink); }
-    .btn--ghost { background: transparent; color: var(--ink); }
-    .btn--ghost:hover { background: var(--ink); color: var(--paper); }
-    .btn--light { background: var(--paper); color: var(--ink); border-color: var(--paper); }
-    .btn--light:hover { background: transparent; color: var(--paper); }
-    .btn--line-light { background: transparent; color: var(--paper); border-color: var(--paper); }
-    .btn--line-light:hover { background: var(--paper); color: var(--ink); }
-    .arrow { display: inline-grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid currentColor; font-size: 12px; line-height: 1; }
+    /* ---------- botones (con microinteracciones) ---------- */
+    .btn { --bg: var(--ink); --fg: var(--paper); --hbg: var(--paper); --hfg: var(--ink); --bc: var(--ink);
+      position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border: 1.5px solid var(--bc); font-weight: 700; font-size: 15px; cursor: pointer; color: var(--fg);
+      background: linear-gradient(var(--hbg), var(--hbg)) no-repeat 0 0 / 0% 100%, var(--bg);
+      transform: translate(var(--tx, 0), var(--ty, 0)) scale(var(--s, 1));
+      transition: background-size .45s cubic-bezier(.7,0,.2,1), color .35s ease, transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .3s; }
+    .btn:hover { background-size: 100% 100%; color: var(--hfg); box-shadow: 4px 4px 0 var(--bc); }
+    .btn:active { --s: .96; box-shadow: 0 0 0 var(--bc); transition-duration: .45s, .35s, .1s, .1s; }
+    .btn--ghost { --bg: transparent; --fg: var(--ink); --hbg: var(--ink); --hfg: var(--paper); }
+    .btn--light { --bg: var(--paper); --fg: var(--ink); --hbg: var(--ink); --hfg: var(--paper); --bc: var(--paper); }
+    .btn--line-light { --bg: transparent; --fg: var(--paper); --hbg: var(--paper); --hfg: var(--ink); --bc: var(--paper); }
+    .arrow { display: inline-grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid currentColor; font-size: 12px; line-height: 1; overflow: hidden; transition: transform .35s cubic-bezier(.2,.8,.2,1), background .3s, color .3s; }
+    .btn:hover .arrow, .direct a:hover .arrow, .work-link:hover .arrow { transform: rotate(45deg); background: currentColor; }
+    .btn:hover .arrow, .direct a:hover .arrow, .work-link:hover .arrow { color: inherit; }
+    .arrow > i { font-style: normal; display: block; transition: transform .35s cubic-bezier(.2,.8,.2,1), color .3s; }
+    .btn:hover .arrow > i, .direct a:hover .arrow > i, .work-link:hover .arrow > i { transform: rotate(-45deg); color: var(--hbg, var(--paper)); }
+    .btn:hover .arrow--down { transform: none; }
+    .btn:hover .arrow--down > i { transform: none; animation: drop .9s cubic-bezier(.5,0,.5,1) infinite; }
+    @keyframes drop { 0% { transform: translateY(0); } 45% { transform: translateY(140%); } 46% { transform: translateY(-140%); } 100% { transform: translateY(0); } }
+    /* onda al hacer clic */
+    .ripple { position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; background: currentColor; opacity: .25; transform: scale(0); animation: ripple .6s ease-out forwards; }
+    @keyframes ripple { to { transform: scale(1); opacity: 0; } }
 
     /* ---------- nav ---------- */
     .nav { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
@@ -74,17 +86,17 @@
     .hero-top { position: relative; z-index: 3; display: flex; justify-content: space-between; gap: 24px; padding-top: 104px; }
     .hero-top p { margin: 0; max-width: 270px; line-height: 1.6; }
     .hero-top .clock { text-align: right; }
-    .hero-bottom { position: absolute; z-index: 3; left: 0; right: 0; bottom: 26%; }
-    .hero-bottom .wrap { max-width: none; padding: 0 clamp(24px, 3vw, 48px); display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
-    .hero h2 { margin: 0; font-weight: 900; text-transform: uppercase; font-size: clamp(28px, 3.1vw, 48px); line-height: .92; letter-spacing: -.045em; }
+    .hero-bottom { position: absolute; z-index: 3; left: 0; right: 0; bottom: 15%; }
+    .hero-bottom .wrap { max-width: none; padding: 0 clamp(24px, 11vw, 190px) 0 clamp(24px, 3.4vw, 56px); display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+    .hero h2 { margin: 0; font-weight: 900; text-transform: uppercase; font-size: clamp(30px, 4vw, 66px); line-height: .92; letter-spacing: -.045em; }
     .hero h2 span { display: inline-block; background: var(--paper); padding: .02em .14em .06em; margin-bottom: .04em; }
     .hero h2 span.inv { background: var(--ink); color: var(--paper); }
-    .hero-card { background: var(--paper); border: 1.5px solid var(--ink); padding: 16px; width: 250px; flex-shrink: 0; }
+    .hero-card { background: var(--paper); border: 1.5px solid var(--ink); padding: 18px; width: 285px; flex-shrink: 0; margin-bottom: 1.4vw; }
     .hero-card .row { display: flex; justify-content: space-between; margin-bottom: 14px; }
     .dot { display: inline-block; width: 8px; height: 8px; background: var(--ink); border-radius: 50%; margin-right: 8px; animation: blink 1.6s infinite; }
     @keyframes blink { 50% { opacity: .2; } }
     .hero-card .btns { display: grid; gap: 8px; }
-    .hero-card .btn { justify-content: space-between; }
+    .hero-card .btn { justify-content: space-between; padding: 15px 22px; font-size: 16px; }
     @media (max-width: 860px) {
       .hero { min-height: 0; max-height: none; display: flex; flex-direction: column; padding-bottom: 28px; }
       .hero-top { order: 0; width: 100%; padding-top: 92px; }
@@ -235,6 +247,38 @@
     .foot .mono { color: var(--dark-mute); }
     .foot .logo-mark { background: var(--paper); color: var(--ink); }
 
+    /* ---------- microinteracciones ---------- */
+    .logo-mark { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+    .logo:hover .logo-mark { transform: rotate(-90deg) scale(1.08); }
+    .chip { transition: background .25s, color .25s, transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
+    .chip:hover { transform: translateY(-2px); box-shadow: 3px 3px 0 var(--ink); }
+    .chip:active { transform: translateY(0) scale(.95); box-shadow: none; }
+    .chip small { display: inline-block; transition: transform .3s; }
+    .chip:hover small { transform: scale(1.25); }
+    .work-link { position: relative; border-bottom-color: transparent; }
+    .work-link::after { content: ''; position: absolute; left: 0; bottom: -1.5px; height: 1.5px; width: 100%; background: var(--ink); transform-origin: right; transition: transform .4s cubic-bezier(.7,0,.2,1); }
+    .work-link:hover::after { transform: scaleX(0); transform-origin: right; animation: line-in .6s .15s cubic-bezier(.7,0,.2,1) forwards; }
+    @keyframes line-in { from { transform: scaleX(0); transform-origin: left; } to { transform: scaleX(1); transform-origin: left; } }
+    .direct a > span:first-child { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+    .direct a:hover > span:first-child { transform: translateX(8px); }
+    .direct a:active { transform: scale(.98); }
+    .service svg { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+    .service:hover svg { transform: rotate(-8deg) scale(1.15); }
+    .plan { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+    .plan:hover { transform: translateY(-6px); box-shadow: 8px 8px 0 var(--ink); }
+    .plan--dark:hover { box-shadow: 8px 8px 0 #9a9a9a; }
+    .field input, .field select, .field textarea { transition: border-color .2s, background .2s, transform .2s; }
+    .field input:focus, .field select:focus, .field textarea:focus { background: #1c1c1c; }
+    .field:focus-within label { color: var(--paper); }
+    .field label { transition: color .2s; }
+    .nav-links a { transition: opacity .2s; }
+    .nav-links:hover a:not(:hover) { opacity: .45; }
+    .work-hint { transition: opacity .25s, transform .35s cubic-bezier(.2,.8,.2,1); }
+    @media (prefers-reduced-motion: reduce) {
+      .btn, .chip, .plan, .logo-mark, .arrow, .arrow > i, .direct a > span:first-child, .service svg { transition: none !important; animation: none !important; transform: none !important; }
+      .ripple { display: none; }
+    }
+
     /* animación de entrada */
     .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
     .js .reveal.in { opacity: 1; transform: none; }
@@ -259,7 +303,7 @@
         <a href="#precios">Precios</a>
         <a href="#contacto">Contacto</a>
       </nav>
-      <a href="#contacto" class="btn">Hablemos <span class="arrow" aria-hidden="true">↗</span></a>
+      <a href="#contacto" class="btn">Hablemos <span class="arrow" aria-hidden="true"><i>↗</i></span></a>
     </div>
   </header>
 
@@ -282,8 +326,8 @@
           <div class="hero-card">
             <div class="row mono"><span><i class="dot"></i>Disponible</span><span>('2026)</span></div>
             <div class="btns">
-              <a href="#trabajos" class="btn">Ver trabajos <span class="arrow" aria-hidden="true">↓</span></a>
-              <a href="#contacto" class="btn btn--ghost">Pedir presupuesto <span class="arrow" aria-hidden="true">↗</span></a>
+              <a href="#trabajos" class="btn">Ver trabajos <span class="arrow arrow--down" aria-hidden="true"><i>↓</i></span></a>
+              <a href="#contacto" class="btn btn--ghost">Pedir presupuesto <span class="arrow" aria-hidden="true"><i>↗</i></span></a>
             </div>
           </div>
         </div>
@@ -408,7 +452,7 @@
               <li>Publicada y lista para compartir</li>
               <li class="own">La página es 100% tuya</li>
             </ul>
-            <a href="#contacto" class="btn" data-plan="Landing — compra">Quiero comprarla <span class="arrow" aria-hidden="true">↗</span></a>
+            <a href="#contacto" class="btn" data-plan="Landing — compra">Quiero comprarla <span class="arrow" aria-hidden="true"><i>↗</i></span></a>
           </article>
 
           <article class="plan plan--dark">
@@ -424,7 +468,7 @@
               <li>Podés pasarte a la compra cuando quieras</li>
               <li class="own">La página sigue siendo mía: la rentás, no la comprás</li>
             </ul>
-            <a href="#contacto" class="btn btn--light" data-plan="Landing — renta mensual">Quiero rentarla <span class="arrow" aria-hidden="true">↗</span></a>
+            <a href="#contacto" class="btn btn--light" data-plan="Landing — renta mensual">Quiero rentarla <span class="arrow" aria-hidden="true"><i>↗</i></span></a>
           </article>
         </div>
 
@@ -452,9 +496,9 @@
           <h2>¿Hablamos?</h2>
           <p class="contact-lead">Contame qué necesitás y te respondo con una propuesta. Sin vueltas.</p>
           <div class="direct" id="direct">
-            <a href="mailto:Nicorts69@hotmail.com" id="mail-link"><span><small>Email</small><strong>Nicorts69@hotmail.com</strong></span><span class="arrow" aria-hidden="true">↗</span></a>
-            <a href="https://www.instagram.com/nikou_777_/" target="_blank" rel="noopener"><span><small>Instagram</small><strong>@nikou_777_</strong></span><span class="arrow" aria-hidden="true">↗</span></a>
-            <a href="https://www.tiktok.com/@eln1c0s" target="_blank" rel="noopener"><span><small>TikTok</small><strong>@eln1c0s</strong></span><span class="arrow" aria-hidden="true">↗</span></a>
+            <a href="mailto:Nicorts69@hotmail.com" id="mail-link"><span><small>Email</small><strong>Nicorts69@hotmail.com</strong></span><span class="arrow" aria-hidden="true"><i>↗</i></span></a>
+            <a href="https://www.instagram.com/nikou_777_/" target="_blank" rel="noopener"><span><small>Instagram</small><strong>@nikou_777_</strong></span><span class="arrow" aria-hidden="true"><i>↗</i></span></a>
+            <a href="https://www.tiktok.com/@eln1c0s" target="_blank" rel="noopener"><span><small>TikTok</small><strong>@eln1c0s</strong></span><span class="arrow" aria-hidden="true"><i>↗</i></span></a>
           </div>
         </div>
 
@@ -472,7 +516,7 @@
             </select>
           </div>
           <div class="field full"><label for="f-msg">Contame tu idea</label><textarea id="f-msg" name="mensaje" required></textarea></div>
-          <button type="submit" class="btn btn--light" id="f-submit">Enviar mensaje <span class="arrow" aria-hidden="true">↗</span></button>
+          <button type="submit" class="btn btn--light" id="f-submit">Enviar mensaje <span class="arrow" aria-hidden="true"><i>↗</i></span></button>
           <p class="form-note" id="f-note">Se abre tu app de correo con el mensaje listo para enviar.</p>
         </form>
       </div>
@@ -521,7 +565,7 @@
         <div class="work-meta">
           <span class="work-num">${String(i + 1).padStart(2, '0')}</span>
           <h3>${esc(p.nombre)}</h3>
-          <a class="work-link" href="${esc(p.url)}" target="_blank" rel="noopener">Visitar <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="work-link" href="${esc(p.url)}" target="_blank" rel="noopener">Visitar <span class="arrow" aria-hidden="true"><i>↗</i></span></a>
           <p>${esc(p.desc)}</p>
           <div class="work-tags">${[...p.cat, ...p.tags].map(t => `<span>${esc(t)}</span>`).join('')}</div>
         </div>
@@ -547,7 +591,7 @@
     /* ===================== CONTACTO ===================== */
     const direct = document.getElementById('direct');
     if (WHATSAPP) {
-      direct.insertAdjacentHTML('afterbegin', `<a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola Nik, quiero consultar por una página web.')}" target="_blank" rel="noopener"><span><small>WhatsApp</small><strong>Escribime ahora</strong></span><span class="arrow" aria-hidden="true">↗</span></a>`);
+      direct.insertAdjacentHTML('afterbegin', `<a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola Nik, quiero consultar por una página web.')}" target="_blank" rel="noopener"><span><small>WhatsApp</small><strong>Escribime ahora</strong></span><span class="arrow" aria-hidden="true"><i>↗</i></span></a>`);
       document.getElementById('f-submit').firstChild.textContent = 'Enviar por WhatsApp ';
       document.getElementById('f-note').textContent = 'Se abre WhatsApp con tu mensaje listo para enviar.';
     }
@@ -572,6 +616,27 @@
     const fmt = new Intl.DateTimeFormat('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
     const tick = () => { clock.textContent = fmt.format(new Date()).replace(/\./g, ''); };
     tick(); setInterval(tick, 30000);
+
+    // Botones: onda al hacer clic + efecto magnético (solo con mouse)
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.addEventListener('pointerdown', e => {
+      const b = e.target.closest('.btn'); if (!b || calm) return;
+      const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2;
+      const w = document.createElement('span');
+      w.className = 'ripple';
+      w.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+      b.appendChild(w); w.addEventListener('animationend', () => w.remove());
+    });
+    if (!calm && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      document.querySelectorAll('.btn').forEach(b => {
+        b.addEventListener('pointermove', e => {
+          const r = b.getBoundingClientRect();
+          b.style.setProperty('--tx', ((e.clientX - r.left - r.width / 2) * .18).toFixed(1) + 'px');
+          b.style.setProperty('--ty', ((e.clientY - r.top - r.height / 2) * .3).toFixed(1) + 'px');
+        });
+        b.addEventListener('pointerleave', () => { b.style.removeProperty('--tx'); b.style.removeProperty('--ty'); });
+      });
+    }
 
     // Nav con fondo al scrollear
     const nav = document.getElementById('nav');
