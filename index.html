@@ -285,7 +285,7 @@
     /* ---------- fondo de código que se escribe al scrollear ---------- */
     body { position: relative; }
     .codebg { position: absolute; z-index: 0; top: 0; left: 0; width: 50%; pointer-events: none; user-select: none; overflow: hidden;
-      color: #fff; mix-blend-mode: difference; font-family: var(--mono); font-size: 15px; line-height: 1; }
+      color: #fff; mix-blend-mode: difference; opacity: .55; font-family: var(--mono); font-size: 15px; line-height: 1; }
     .cl { position: absolute; left: 16px; display: flex; white-space: pre; }
     .cl .ln { width: 4ch; margin-right: 2ch; text-align: right; opacity: 0; transition: opacity .2s var(--d, 0ms); }
     .cl .tx { display: block; overflow: hidden; width: 0; max-width: var(--max, none);
@@ -825,7 +825,7 @@ export default pagina; // hecha a medida, lista para vender
       const box = document.getElementById('codebg');
       const src = document.getElementById('codebg-src').textContent.replace(/^\n|\n\s*$/g, '').split('\n')
         .map((t, i) => ({ t, n: i + 1 })).filter(l => l.t.trim());
-      const OBST = '.hero-top p, .hero-word span, .hero-photo, .hero h2, .hero-card, .marquee, .sec-head > *, .services, .works, .steps, .plans, .compare, .note, .contact > *, .foot .wrap > *';
+      const OBST = '.hero-top p, .hero-photo, .hero-card, .marquee, .sec-head > *, .services, .works, .steps, .plans, .compare, .note, .contact > *, .foot .wrap > *';
       let lines = [], done = 0, last = null, seenY = 0, ticking = false;
 
       const layout = () => {
@@ -835,18 +835,22 @@ export default pagina; // hecha a medida, lista para vender
         const cs = getComputedStyle(box), fs = parseFloat(cs.fontSize);
         const ch = fs * .6, rowH = Math.round(fs * 1.75), left = 16, half = box.getBoundingClientRect().width;
         const textLeft = left + 6 * ch, minW = 14 * ch;
-        const rects = [...document.querySelectorAll(OBST)].map(e => e.getBoundingClientRect())
-          .filter(r => r.width && r.height && r.left < half).map(r => ({ t: r.top + scrollY - 34, b: r.bottom + scrollY + 4, l: r.left }));
+        const rects = [...document.querySelectorAll(OBST)].map(e => [e.getBoundingClientRect(), e.closest('.reveal') ? 34 : 4])
+          .filter(([r]) => r.width && r.height && r.left < half).map(([r, m]) => ({ t: r.top + scrollY - m, b: r.bottom + scrollY + 4, l: r.left }));
         // bordes entre secciones: ninguna línea queda partida entre dos fondos
         document.querySelectorAll('.hero, .marquee, .sec, .foot').forEach(e => {
           const r = e.getBoundingClientRect();
           for (const y of [r.top + scrollY, r.bottom + scrollY]) rects.push({ t: y - 3, b: y + 3, l: 0 });
         });
         // filas libres (con el ancho disponible antes del primer obstáculo)
+        // la línea 1 va en el espacio entre el texto de arriba y el título NIK WEB
+        const pr = document.querySelector('.hero-top p').getBoundingClientRect();
+        const wr = document.querySelector('.hero-word').getBoundingClientRect();
+        const start = Math.round((pr.bottom + wr.top) / 2 + scrollY - fs / 2);
         const rows = [];
-        for (let y = 84; y + rowH < H - 20; y += rowH) {
+        for (let y = start; y + rowH < H - 20; y += rowH) {
           let room = half - textLeft - 16;
-          for (const r of rects) if (r.t < y + rowH && r.b > y - 6) room = Math.min(room, r.l - textLeft - 20);
+          for (const r of rects) if (r.t < y + fs && r.b > y) room = Math.min(room, r.l - textLeft - 20);
           if (room >= minW) rows.push({ y, room });
         }
         // si sobran filas, se reparten; si faltan, se saltean líneas
@@ -861,20 +865,30 @@ export default pagina; // hecha a medida, lista para vender
         reveal(true);
       };
 
+      // bajando se escriben; subiendo se borran (de abajo hacia arriba)
       const reveal = (instant) => {
         ticking = false;
         const limit = scrollY + innerHeight * .92;
+        const top = i => parseFloat(lines[i].style.top);
         let k = 0;
-        while (done < lines.length && parseFloat(lines[done].style.top) < limit) {
+        while (done < lines.length && top(done) < limit) {
           const el = lines[done++];
-          const now = instant === true && parseFloat(el.style.top) < seenY;
+          const now = instant === true && top(done - 1) < seenY;
           el.classList.toggle('inst', now);
           el.style.setProperty('--d', (calm || now ? 0 : k++ * 90) + 'ms');
           el.classList.add('on');
-          if (last) last.classList.remove('cur');
-          el.classList.add('cur'); last = el;
         }
-        seenY = Math.max(seenY, limit);
+        k = 0;
+        while (done > 0 && top(done - 1) >= limit) {
+          const el = lines[--done];
+          el.classList.remove('inst');
+          el.style.setProperty('--d', (calm ? 0 : k++ * 60) + 'ms');
+          el.classList.remove('on');
+        }
+        if (last) last.classList.remove('cur');
+        last = done ? lines[done - 1] : null;
+        if (last) last.classList.add('cur');
+        seenY = limit;
       };
 
       addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(reveal); } }, { passive: true });
