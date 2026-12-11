@@ -296,6 +296,10 @@
     .cl.cur .tx { border-right: 2px solid currentColor; animation: caret .8s steps(1) infinite; }
     @keyframes caret { 50% { border-right-color: transparent; } }
     .sec > .wrap, .marquee-track, .foot .wrap { position: relative; z-index: 1; }
+    /* las tarjetas tapan el código que pasa por detrás */
+    .plan, .compare { background: var(--paper); }
+    .plan--dark { background: var(--ink); }
+    .direct a { background: var(--ink); }
     @media (max-width: 860px) { .codebg { width: 100%; font-size: 12px; } }
     @media (prefers-reduced-motion: reduce) { .cl .tx, .cl .ln { transition: none; } .cl.cur .tx { animation: none; } }
 
@@ -825,7 +829,7 @@ export default pagina; // hecha a medida, lista para vender
       const box = document.getElementById('codebg');
       const src = document.getElementById('codebg-src').textContent.replace(/^\n|\n\s*$/g, '').split('\n')
         .map((t, i) => ({ t, n: i + 1 })).filter(l => l.t.trim());
-      const OBST = '.hero-top p, .hero-photo, .hero-card, .marquee, .sec-head > *, .services, .works, .steps, .plans, .compare, .note, .contact > *, .foot .wrap > *';
+      const OBST = '.hero-top p, .hero-photo, .hero-card, .marquee';
       let lines = [], done = 0, last = null, seenY = 0, ticking = false;
 
       const layout = () => {
