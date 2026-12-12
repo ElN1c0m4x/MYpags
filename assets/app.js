@@ -19,8 +19,6 @@ const EMAIL = 'Nicorts69@hotmail.com';
 const PROYECTOS = [
   { nombre: 'Mariangeles Nutrición', desc: 'Landing para nutricionista: planes, resultados y consultas por WhatsApp.', url: 'https://conclusive-board-489139.framer.app/', img: 'assets/proyectos/framer.webp', cat: ['Landing'], tags: ['Framer', 'Salud'] },
   { nombre: 'Pixeles Creativos Gráfica', desc: 'Sitio con catálogo de productos personalizados y pedidos por WhatsApp.', url: 'https://pixelescreativos.com.ar/', img: 'assets/proyectos/pixeles.webp', cat: ['Sitio web'], tags: ['Catálogo', 'Emprendimiento'] },
-  { nombre: 'Nexus Training', desc: 'Landing para gimnasio con clases, horarios en vivo y planes de membresía.', url: 'https://eln1c0m4x.github.io/gymnasio/', img: 'assets/proyectos/gym.webp', cat: ['Landing'], tags: ['Fitness', 'Horarios'] },
-  { nombre: 'Casa Malbec', desc: 'Menú digital de restaurante con carta filtrable, carrito y pedido por WhatsApp.', url: 'https://eln1c0m4x.github.io/menurestaurant/', img: 'assets/proyectos/menu.webp', cat: ['Sitio web'], tags: ['Gastronomía', 'Menú digital'] },
 ];
 
 /* ===================== TRABAJOS ===================== */
