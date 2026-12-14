@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Nik Web Designer — Landing pages que convierten visitas en clientes</title>
-  <meta name="description" content="Diseño y desarrollo landing pages y sitios web a medida. Pago único y la página es tuya." />
+  <meta name="description" content="Diseño y desarrollo landing pages y sitios web a medida. Pago único o cuota mensual." />
   <meta property="og:title" content="Nik Web Designer" />
   <meta property="og:description" content="Landing pages y sitios web a medida." />
   <meta property="og:type" content="website" />
@@ -226,6 +226,8 @@
     .plan li::before { content: '→'; font-weight: 700; }
     .plan li.own { font-weight: 700; }
     .plan .btn { margin-top: auto; justify-content: space-between; }
+    .plan .plan-side { flex: 1; display: flex; flex-direction: column; }
+    .plan--dark .btn { --bg: var(--paper); --fg: var(--ink); --hbg: var(--ink); --hfg: var(--paper); --bc: var(--paper); }
     .note { margin: 18px 0 0; color: var(--mute); font-size: 14px; }
     .note strong { color: var(--ink); }
     .plans:has(> .plan:only-child) { grid-template-columns: 1fr; }
@@ -457,18 +459,39 @@
       <div class="wrap">
         <div class="sec-head reveal">
           <div><span class="mono">(04) — Planes</span><h2>Precios</h2></div>
-          <p>Un precio claro, sin letra chica: pagás una vez y la landing es tuya.</p>
+          <p>Precios claros, sin letra chica: elegí pagar una vez o una cuota mensual.</p>
         </div>
 
         <div class="plans reveal">
-          <article class="plan plan--wide">
+          <article class="plan plan--dark">
+            <div class="plan-main">
+              <div class="plan-top"><span class="mono">Pago mensual</span><span class="badge">Mensual</span></div>
+              <h3>Landing Page</h3>
+              <p class="plan-sub">Una cuota por mes, sin pago inicial grande.</p>
+              <p class="price">ARS 190.000<small>/mes</small></p>
+              <p class="price-or mono">o</p>
+              <p class="price price-usd">USD 150<small>/mes</small></p>
+            </div>
+            <div class="plan-side">
+              <ul>
+                <li>Diseño a medida de tu marca</li>
+                <li>Adaptada a celular, tablet y PC</li>
+                <li>Botón directo a tu WhatsApp</li>
+                <li>Publicada y lista para compartir</li>
+                <li>Mantenimiento incluido mientras pagues</li>
+              </ul>
+              <a href="#contacto" class="btn" data-plan="Landing — mensual">Quiero el plan mensual <span class="arrow" aria-hidden="true"><i>↗</i></span></a>
+            </div>
+          </article>
+
+          <article class="plan">
             <div class="plan-main">
               <div class="plan-top"><span class="mono">Pago único</span><span class="badge">Compra</span></div>
               <h3>Landing Page</h3>
               <p class="plan-sub">Pagás una vez y la página es tuya.</p>
-              <p class="price">ARS 300.000</p>
+              <p class="price">ARS 350.000</p>
               <p class="price-or mono">o</p>
-              <p class="price price-usd">USD 200</p>
+              <p class="price price-usd">USD 250</p>
             </div>
             <div class="plan-side">
               <ul>
@@ -508,6 +531,7 @@
           <div class="field full">
             <label for="f-plan">Qué necesitás</label>
             <select id="f-plan" name="plan">
+              <option>Landing — mensual</option>
               <option>Landing — compra</option>
               <option>Sitio web institucional</option>
               <option>Proyecto personalizado</option>
