@@ -213,7 +213,7 @@
     .plan--dark { background: var(--ink); color: var(--paper); }
     .plan-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .plan h3 { margin: 22px 0 0; font-size: 30px; font-weight: 900; letter-spacing: -.03em; text-transform: uppercase; }
-    .plan-sub { margin: 6px 0 0; color: var(--mute); }
+    .plan-sub { margin: 22px 0 0; color: var(--mute); }
     .plan--dark .plan-sub { color: var(--dark-mute); }
     .price { margin: 28px 0 4px; font-weight: 900; font-size: clamp(44px, 6vw, 68px); line-height: 1; letter-spacing: -.05em; }
     .price small { font-size: .3em; font-weight: 600; letter-spacing: 0; margin-left: 6px; }
@@ -359,10 +359,10 @@
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>Landing pages</span><span>Mantenimiento mensual</span><span>Sitios institucionales</span><span>Apps</span><span>Sistemas</span><span>Proyectos personalizados</span>
-        <span>Landing pages</span><span>Mantenimiento mensual</span><span>Sitios institucionales</span><span>Apps</span><span>Sistemas</span><span>Proyectos personalizados</span>
-        <span>Landing pages</span><span>Mantenimiento mensual</span><span>Sitios institucionales</span><span>Apps</span><span>Sistemas</span><span>Proyectos personalizados</span>
-        <span>Landing pages</span><span>Mantenimiento mensual</span><span>Sitios institucionales</span><span>Apps</span><span>Sistemas</span><span>Proyectos personalizados</span>
+        <span>Landing pages</span><span>Mantenimiento mensual</span><span>Sitios web</span><span>Apps</span><span>Sistemas</span><span>Proyectos personalizados</span>
+        <span>Landing pages</span><span>Mantenimiento mensual</span><span>Sitios web</span><span>Apps</span><span>Sistemas</span><span>Proyectos personalizados</span>
+        <span>Landing pages</span><span>Mantenimiento mensual</span><span>Sitios web</span><span>Apps</span><span>Sistemas</span><span>Proyectos personalizados</span>
+        <span>Landing pages</span><span>Mantenimiento mensual</span><span>Sitios web</span><span>Apps</span><span>Sistemas</span><span>Proyectos personalizados</span>
       </div>
     </div>
 
@@ -371,7 +371,7 @@
       <div class="wrap">
         <div class="sec-head reveal">
           <div><span class="mono">(01) — Qué hago</span><h2>Servicios</h2></div>
-          <p>Hoy me enfoco en landing pages y su mantenimiento. Pronto suman sitios institucionales, apps, sistemas y proyectos personalizados.</p>
+          <p>Hoy hago landing pages, sitios web y su mantenimiento. Pronto suman apps, sistemas y proyectos personalizados.</p>
         </div>
         <div class="services reveal">
           <article class="service">
@@ -390,13 +390,13 @@
             <h3>Mantenimiento mensual</h3>
             <p>Me encargo de que tu página siga online, actualizada y funcionando.</p>
           </article>
-          <article class="service soon">
+          <article class="service">
             <div class="service-top">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
-              <span class="badge badge--soon">Próximamente</span>
+              <span class="badge badge--on">Disponible</span>
             </div>
-            <h3>Sitio web institucional</h3>
-            <p>Varias secciones para presentar tu empresa, tu equipo y lo que hacés.</p>
+            <h3>Sitio web</h3>
+            <p>Un sitio completo con varias secciones para presentar tu negocio, tus productos y lo que hacés.</p>
           </article>
           <article class="service soon">
             <div class="service-top">
@@ -466,7 +466,6 @@
           <article class="plan plan--dark">
             <div class="plan-main">
               <div class="plan-top"><span class="mono">Pago mensual</span><span class="badge">Mensual</span></div>
-              <h3>Landing Page</h3>
               <p class="plan-sub">Una cuota por mes, sin pago inicial grande.</p>
               <p class="price">ARS 190.000<small>/mes</small></p>
               <p class="price-or mono">o</p>
@@ -480,14 +479,13 @@
                 <li>Publicada y lista para compartir</li>
                 <li>Mantenimiento incluido mientras pagues</li>
               </ul>
-              <a href="#contacto" class="btn" data-plan="Landing — mensual">Quiero el plan mensual <span class="arrow" aria-hidden="true"><i>↗</i></span></a>
+              <a href="#contacto" class="btn" data-plan="Plan mensual">Quiero el plan mensual <span class="arrow" aria-hidden="true"><i>↗</i></span></a>
             </div>
           </article>
 
           <article class="plan">
             <div class="plan-main">
               <div class="plan-top"><span class="mono">Pago único</span><span class="badge">Compra</span></div>
-              <h3>Landing Page</h3>
               <p class="plan-sub">Pagás una vez y la página es tuya.</p>
               <p class="price">ARS 350.000</p>
               <p class="price-or mono">o</p>
@@ -502,7 +500,7 @@
                 <li>Mantenimiento opcional, se cotiza aparte</li>
                 <li class="own">La página es 100% tuya</li>
               </ul>
-              <a href="#contacto" class="btn" data-plan="Landing — compra">Quiero mi landing <span class="arrow" aria-hidden="true"><i>↗</i></span></a>
+              <a href="#contacto" class="btn" data-plan="Pago único">Quiero el pago único <span class="arrow" aria-hidden="true"><i>↗</i></span></a>
             </div>
           </article>
         </div>
@@ -531,9 +529,9 @@
           <div class="field full">
             <label for="f-plan">Qué necesitás</label>
             <select id="f-plan" name="plan">
-              <option>Landing — mensual</option>
-              <option>Landing — compra</option>
-              <option>Sitio web institucional</option>
+              <option>Plan mensual</option>
+              <option>Pago único</option>
+              <option>Sitio web</option>
               <option>Proyecto personalizado</option>
               <option>Todavía no sé, quiero asesoramiento</option>
             </select>
