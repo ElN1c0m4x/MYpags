@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>¡Gracias por suscribirte! — Nik Web Designer</title>
+  <meta name="description" content="Confirmación de suscripción al mantenimiento mensual de Nik Web Designer." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='900' font-size='20' fill='white' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E" />
+  <style>
+    @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 400 900; font-display: swap; src: url(assets/fonts/inter-tight-latin.woff2) format('woff2'); }
+    @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 500; font-display: swap; src: url(assets/fonts/jetbrains-mono-latin.woff2) format('woff2'); }
+    :root { --ink: #0a0a0a; --paper: #fff; --mute: #5f5f5f; --line: #e3e3e3; --soft: #f3f3f3;
+      --sans: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif; --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--paper); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    ::selection { background: var(--ink); color: var(--paper); }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px); }
+    .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; }
+    header { border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); z-index: 5; }
+    header .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 900; text-decoration: none; }
+    .logo-mark { display: grid; place-items: center; width: 30px; height: 30px; background: var(--ink); color: var(--paper); font-size: 15px; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+    .logo:hover .logo-mark { transform: rotate(360deg); }
+    .back { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; text-decoration: none; border-bottom: 1.5px solid var(--ink); padding-bottom: 2px; }
+    .intro { padding: 64px 0 24px; }
+    h1 { margin: 10px 0 12px; font-weight: 900; font-size: clamp(40px, 7vw, 76px); line-height: .9; letter-spacing: -.05em; text-transform: uppercase; }
+    .intro p { color: var(--mute); max-width: 560px; margin: 0; }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; padding: 0; list-style: none; }
+    .toc a { display: inline-block; padding: 9px 16px; border: 1.5px solid var(--ink); text-decoration: none; font-weight: 600; font-size: 14px; transition: background .2s, color .2s; }
+    .toc a:hover { background: var(--ink); color: var(--paper); }
+    section { padding: 48px 0 16px; scroll-margin-top: 72px; }
+    h2 { margin: 0 0 8px; font-weight: 900; font-size: clamp(28px, 4.5vw, 44px); letter-spacing: -.04em; text-transform: uppercase; line-height: 1; }
+    .updated { color: var(--mute); margin: 0 0 24px; }
+    h3 { margin: 32px 0 8px; font-size: 19px; font-weight: 800; letter-spacing: -.01em; display: flex; gap: 12px; }
+    h3 .mono { color: var(--mute); padding-top: 4px; }
+    p, li { font-size: 16px; }
+    ul { padding-left: 20px; }
+    li { margin: 6px 0; }
+    .box { border: 1.5px solid var(--ink); padding: 18px 22px; margin: 18px 0; background: var(--soft); }
+    .box strong { display: block; margin-bottom: 4px; }
+    footer { margin-top: 64px; padding: 28px 0; background: var(--ink); color: var(--paper); }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+    footer .mono { color: #9a9a9a; }
+    .thanks { min-height: calc(100vh - 64px - 140px); display: flex; flex-direction: column; justify-content: center; padding: 72px 0; }
+    .thanks h1 { margin-bottom: 20px; }
+    .thanks p { color: var(--mute); max-width: 560px; margin: 0 0 14px; font-size: 17px; }
+    .steps { list-style: none; padding: 0; margin: 28px 0 36px; display: grid; gap: 10px; max-width: 560px; }
+    .steps li { display: flex; gap: 12px; margin: 0; }
+    .steps li::before { content: '→'; font-weight: 700; }
+    .cta { display: inline-flex; align-items: center; justify-content: space-between; gap: 24px; align-self: flex-start; padding: 16px 24px; background: var(--ink); color: var(--paper); border: 1.5px solid var(--ink); font-weight: 700; text-decoration: none; transition: background .3s, color .3s, box-shadow .3s; }
+    .cta:hover { background: var(--paper); color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a href="index.html" class="logo"><span class="logo-mark">N</span>NIK</a>
+      <a href="index.html" class="back">← Volver al inicio</a>
+    </div>
+  </header>
+
+  <main class="wrap thanks">
+    <span class="mono">Suscripción confirmada</span>
+    <h1>¡Gracias por suscribirte!</h1>
+    <p>Tu suscripción al mantenimiento mensual quedó activa. Desde ahora me encargo de que tu página siga actualizada y atrayendo clientes.</p>
+    <ul class="steps">
+      <li>En las próximas horas te escribo para arrancar.</li>
+      <li>El cobro se hace solo cada mes desde Mercado Pago.</li>
+      <li>Podés darlo de baja cuando quieras, sin permanencia mínima.</li>
+    </ul>
+    <a class="cta" href="https://wa.me/5493329677182?text=Hola%20Nik%2C%20me%20acabo%20de%20suscribir%20al%20mantenimiento%20mensual." target="_blank" rel="noopener">Escribime por WhatsApp <span aria-hidden="true">↗</span></a>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span><strong>NIK WEB DESIGNER</strong></span>
+      <span class="mono">© 2026 — Hecho a mano en Argentina</span>
+    </div>
+  </footer>
+</body>
+</html>
