@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Nik Web Designer — Landing pages que convierten visitas en clientes</title>
-  <meta name="description" content="Diseño y desarrollo landing pages y sitios web a medida. Pago único o cuota mensual." />
+  <meta name="description" content="Diseño y desarrollo landing pages y sitios web a medida. Pago inicial y mantenimiento mensual con SEO y Ads." />
   <meta property="og:title" content="Nik Web Designer" />
   <meta property="og:description" content="Landing pages y sitios web a medida." />
   <meta property="og:type" content="website" />
@@ -234,6 +234,9 @@
     .plan--wide { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(32px, 6vw, 80px); align-items: end; }
     .plan--wide .plan-side { display: flex; flex-direction: column; }
     .plan--wide ul { margin-top: 0; }
+    .plan-recurring { grid-column: 1 / -1; margin-top: clamp(28px, 4vw, 44px); padding-top: clamp(28px, 4vw, 44px); border-top: 1.5px solid var(--ink); }
+    .plan-recurring ul { margin: 22px 0 0; grid-template-columns: 1fr 1fr; gap: 12px 32px; }
+    @media (max-width: 820px) { .plan-recurring ul { grid-template-columns: 1fr; } }
     @media (max-width: 820px) { .plans { grid-template-columns: 1fr; } .plan--wide { grid-template-columns: 1fr; } .plan--wide ul { margin-top: 28px; } }
 
     /* contacto */
@@ -459,34 +462,14 @@
       <div class="wrap">
         <div class="sec-head reveal">
           <div><span class="mono">(04) — Planes</span><h2>Precios</h2></div>
-          <p>Precios claros, sin letra chica: elegí pagar una vez o una cuota mensual.</p>
+          <p>Precios claros, sin letra chica: un pago inicial por tu página y, si querés, un mantenimiento mensual para hacerla crecer.</p>
         </div>
 
         <div class="plans reveal">
-          <article class="plan plan--dark">
+          <article class="plan plan--wide">
             <div class="plan-main">
-              <div class="plan-top"><span class="mono">Pago mensual</span><span class="badge">Mensual</span></div>
-              <p class="plan-sub">Una cuota por mes, sin pago inicial grande.</p>
-              <p class="price">ARS 190.000<small>/mes</small></p>
-              <p class="price-or mono">o</p>
-              <p class="price price-usd">USD 150<small>/mes</small></p>
-            </div>
-            <div class="plan-side">
-              <ul>
-                <li>Diseño a medida de tu marca</li>
-                <li>Adaptada a celular, tablet y PC</li>
-                <li>Botón directo a tu WhatsApp</li>
-                <li>Publicada y lista para compartir</li>
-                <li>Mantenimiento incluido mientras pagues</li>
-              </ul>
-              <a href="#contacto" class="btn" data-plan="Plan mensual">Quiero el plan mensual <span class="arrow" aria-hidden="true"><i>↗</i></span></a>
-            </div>
-          </article>
-
-          <article class="plan">
-            <div class="plan-main">
-              <div class="plan-top"><span class="mono">Pago único</span><span class="badge">Compra</span></div>
-              <p class="plan-sub">Pagás una vez y la página es tuya.</p>
+              <div class="plan-top"><span class="mono">Pago inicial</span><span class="badge">Diseño + publicación</span></div>
+              <p class="plan-sub">Diseño tu página, la publico y queda lista para recibir clientes.</p>
               <p class="price">ARS 350.000</p>
               <p class="price-or mono">o</p>
               <p class="price price-usd">USD 250</p>
@@ -497,10 +480,19 @@
                 <li>Adaptada a celular, tablet y PC</li>
                 <li>Botón directo a tu WhatsApp</li>
                 <li>Publicada y lista para compartir</li>
-                <li>Mantenimiento opcional, se cotiza aparte</li>
-                <li class="own">La página es 100% tuya</li>
+                <li class="own">La página es 100% tuya, todo a tu nombre</li>
               </ul>
-              <a href="#contacto" class="btn" data-plan="Pago único">Quiero el pago único <span class="arrow" aria-hidden="true"><i>↗</i></span></a>
+              <a href="#contacto" class="btn" data-plan="Pago inicial">Quiero mi página <span class="arrow" aria-hidden="true"><i>↗</i></span></a>
+            </div>
+            <div class="plan-recurring">
+              <div class="plan-top"><span class="mono">Extra opcional · Suscripción mensual</span><span class="badge">Mantenimiento</span></div>
+              <p class="plan-sub">Mantengo tu página actualizada en el tiempo para que siga atrayendo clientes. El precio se ajusta a cada negocio y se cotiza aparte.</p>
+              <ul>
+                <li>Actualizaciones y cambios de contenido</li>
+                <li>SEO: optimización para aparecer en Google</li>
+                <li>Ads: gestión de campañas de anuncios</li>
+                <li>Tu página siempre online y funcionando</li>
+              </ul>
             </div>
           </article>
         </div>
@@ -529,8 +521,8 @@
           <div class="field full">
             <label for="f-plan">Qué necesitás</label>
             <select id="f-plan" name="plan">
-              <option>Plan mensual</option>
-              <option>Pago único</option>
+              <option>Pago inicial</option>
+              <option>Mantenimiento mensual (SEO y Ads)</option>
               <option>Sitio web</option>
               <option>Proyecto personalizado</option>
               <option>Todavía no sé, quiero asesoramiento</option>
