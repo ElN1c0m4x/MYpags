@@ -234,8 +234,13 @@
     .plan--wide { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(32px, 6vw, 80px); align-items: end; }
     .plan--wide .plan-side { display: flex; flex-direction: column; }
     .plan--wide ul { margin-top: 0; }
+    .plan--wide .plan-side ul { margin-bottom: 0; }
     .plan-recurring { grid-column: 1 / -1; margin-top: clamp(28px, 4vw, 44px); padding-top: clamp(28px, 4vw, 44px); border-top: 1.5px solid var(--ink); }
     .plan-recurring ul { margin: 22px 0 0; grid-template-columns: 1fr 1fr; gap: 12px 32px; }
+    .plan-cta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 32px; margin-top: clamp(28px, 4vw, 44px); padding-top: clamp(28px, 4vw, 44px); border-top: 1.5px solid var(--ink); }
+    .plan-cta p { margin: 0; max-width: 520px; font-weight: 600; }
+    .plan-cta .btn { margin-top: 0; gap: 24px; }
+    @media (max-width: 820px) { .plan-cta .btn { width: 100%; } }
     @media (max-width: 820px) { .plan-recurring ul { grid-template-columns: 1fr; } }
     @media (max-width: 820px) { .plans { grid-template-columns: 1fr; } .plan--wide { grid-template-columns: 1fr; } .plan--wide ul { margin-top: 28px; } }
 
@@ -326,7 +331,7 @@
       <nav class="nav-links" aria-label="Principal">
         <a href="#servicios">Servicios</a>
         <a href="#trabajos">Trabajos</a>
-        <a href="#precios">Precios</a>
+        <a href="#precios">Planes</a>
         <a href="#contacto">Contacto</a>
       </nav>
       <a href="#contacto" class="btn">Hablemos <span class="arrow" aria-hidden="true"><i>↗</i></span></a>
@@ -461,18 +466,16 @@
     <section class="sec" id="precios">
       <div class="wrap">
         <div class="sec-head reveal">
-          <div><span class="mono">(04) — Planes</span><h2>Precios</h2></div>
-          <p>Precios claros, sin letra chica: un pago inicial por tu página y, si querés, un mantenimiento mensual para hacerla crecer.</p>
+          <div><span class="mono">(04) — Cómo trabajo</span><h2>Planes</h2></div>
+          <p>Sin letra chica: primero armamos tu página y después, si querés, la mantengo creciendo mes a mes. El presupuesto lo vemos juntos según tu negocio.</p>
         </div>
 
         <div class="plans reveal">
           <article class="plan plan--wide">
             <div class="plan-main">
-              <div class="plan-top"><span class="mono">Pago inicial</span><span class="badge">Diseño + publicación</span></div>
-              <p class="plan-sub">Diseño tu página, la publico y queda lista para recibir clientes.</p>
-              <p class="price">ARS 350.000</p>
-              <p class="price-or mono">o</p>
-              <p class="price price-usd">USD 250</p>
+              <div class="plan-top"><span class="mono">Paso 1 · Al empezar</span><span class="badge">Diseño + publicación</span></div>
+              <h3>Tu página web</h3>
+              <p class="plan-sub">Diseño tu página, la publico y queda lista para recibir clientes. Se paga una sola vez al comenzar.</p>
             </div>
             <div class="plan-side">
               <ul>
@@ -482,17 +485,21 @@
                 <li>Publicada y lista para compartir</li>
                 <li class="own">La página es 100% tuya, todo a tu nombre</li>
               </ul>
-              <a href="#contacto" class="btn" data-plan="Pago inicial">Quiero mi página <span class="arrow" aria-hidden="true"><i>↗</i></span></a>
             </div>
             <div class="plan-recurring">
-              <div class="plan-top"><span class="mono">Extra opcional · Suscripción mensual</span><span class="badge">Mantenimiento</span></div>
-              <p class="plan-sub">Mantengo tu página actualizada en el tiempo para que siga atrayendo clientes. El precio se ajusta a cada negocio y se cotiza aparte.</p>
+              <div class="plan-top"><span class="mono">Paso 2 · Todos los meses</span><span class="badge">Opcional</span></div>
+              <h3>Mantenimiento mensual</h3>
+              <p class="plan-sub">Una suscripción mensual con cobro automático por Mercado Pago, sin permanencia mínima: la das de baja cuando quieras. Mantengo tu página actualizada para que siga atrayendo clientes.</p>
               <ul>
                 <li>Actualizaciones y cambios de contenido</li>
                 <li>SEO: optimización para aparecer en Google</li>
                 <li>Ads: gestión de campañas de anuncios</li>
                 <li>Tu página siempre online y funcionando</li>
               </ul>
+            </div>
+            <div class="plan-cta">
+              <p>¿Querés saber cuánto sale para tu negocio? Lo vemos en una videollamada corta y sin compromiso.</p>
+              <a href="https://wa.me/5493329677182?text=Hola%20Nik%2C%20quiero%20agendar%20una%20videollamada%20para%20hablar%20de%20mi%20p%C3%A1gina." class="btn" target="_blank" rel="noopener">Agendar una videollamada <span class="arrow" aria-hidden="true"><i>↗</i></span></a>
             </div>
           </article>
         </div>
@@ -540,14 +547,14 @@
     <div class="wrap">
       <a href="#inicio" class="logo"><span class="logo-mark">N</span>NIK WEB DESIGNER</a>
       <nav aria-label="Pie de página">
-        <a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#precios">Precios</a><a href="#contacto">Contacto</a>
+        <a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#precios">Planes</a><a href="#contacto">Contacto</a>
         <a href="https://www.instagram.com/nikou_777_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@n1k_web" target="_blank" rel="noopener">TikTok</a>
       </nav>
       <span class="mono">© 2026 — Hecho a mano en Argentina</span>
       <div class="foot-legal">
         <a href="legal.html#terminos">Términos y condiciones</a>
         <a href="legal.html#privacidad">Política de privacidad</a>
-        <span>Precios en ARS y USD · Modificaciones y extras se cotizan aparte</span>
+        <span>Presupuesto a medida · Modificaciones y extras se cotizan aparte</span>
       </div>
     </div>
   </footer>
