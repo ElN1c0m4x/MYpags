@@ -17,8 +17,8 @@ const EMAIL = 'Nicorts69@hotmail.com';
 // Para agregar un trabajo: sumá un objeto acá y su captura en assets/proyectos/.
 // "cat" define los filtros (se crean solos).
 const PROYECTOS = [
-  { nombre: 'Mariangeles Nutrición', desc: 'Landing para nutricionista: planes, resultados y consultas por WhatsApp.', url: 'https://conclusive-board-489139.framer.app/', img: 'assets/proyectos/framer.webp', cat: ['Landing'], tags: ['Framer', 'Salud'] },
-  { nombre: 'Pixeles Creativos Gráfica', desc: 'Sitio con catálogo de productos personalizados y pedidos por WhatsApp.', url: 'https://pixelescreativos.com.ar/', img: 'assets/proyectos/pixeles.webp', cat: ['Sitio web'], tags: ['Catálogo', 'Emprendimiento'] },
+  { nombre: 'Mariangeles Nutrición', desc: 'Landing para nutricionista: planes, resultados y consultas por WhatsApp.', url: 'https://conclusive-board-489139.framer.app/', img: 'assets/proyectos/framer.webp', cat: ['Landing'], tags: ['Salud', 'Consultas'] },
+  { nombre: 'Pixeles Creativos Gráfica', desc: 'Sitio con catálogo de productos personalizados y pedidos por WhatsApp.', url: 'https://pixelescreativos.com.ar/', img: 'assets/proyectos/pixeles.webp?v=2026121901', cat: ['Sitio web'], tags: ['Catálogo', 'Emprendimiento'] },
 ];
 
 /* ===================== TRABAJOS ===================== */

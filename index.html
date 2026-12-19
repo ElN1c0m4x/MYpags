@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Nik Web Designer — Landing pages que convierten visitas en clientes</title>
-  <meta name="description" content="Diseño y desarrollo landing pages y sitios web a medida. Pago inicial y mantenimiento mensual con SEO y Ads." />
+  <meta name="description" content="Diseño y desarrollo landing pages y sitios web a medida. Con el Plan Web te encuentran en Google y te escriben por WhatsApp." />
   <meta property="og:title" content="Nik Web Designer" />
   <meta property="og:description" content="Landing pages y sitios web a medida." />
   <meta property="og:type" content="website" />
@@ -235,12 +235,29 @@
     .plan--wide .plan-side { display: flex; flex-direction: column; }
     .plan--wide ul { margin-top: 0; }
     .plan--wide .plan-side ul { margin-bottom: 0; }
+    .plan-web { align-items: start; }
+    .plan-web h3 { font-size: clamp(36px, 5vw, 56px); line-height: .95; }
+    .plan-promise { margin: 18px 0 0; font-size: clamp(19px, 2vw, 23px); font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
+    .plan-guarantee { margin: 24px 0 0; padding: 18px 20px; border: 1.5px solid var(--ink); background: var(--soft); font-weight: 600; }
+    .plan-guarantee strong { display: block; margin-bottom: 4px; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+    .plan-label { display: block; margin-bottom: 18px; color: var(--mute); }
+    .plan-web .plan-side ul { margin-top: 0; }
+    .plan-excludes ul { margin-top: 0; }
+    .plan-excludes li { color: var(--mute); font-size: 14.5px; }
+    .plan-excludes li::before { content: '×'; }
+    .faq { border-top: 1.5px solid var(--ink); }
+    .faq details { border-bottom: 1.5px solid var(--ink); }
+    .faq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; cursor: pointer; list-style: none; font-weight: 800; font-size: clamp(18px, 2.2vw, 24px); letter-spacing: -.02em; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: '+'; font-family: var(--mono); font-weight: 500; font-size: 22px; transition: transform .25s; }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details p { margin: 0 0 22px; max-width: 640px; color: var(--mute); font-size: 16px; }
     .plan-recurring { grid-column: 1 / -1; margin-top: clamp(28px, 4vw, 44px); padding-top: clamp(28px, 4vw, 44px); border-top: 1.5px solid var(--ink); }
     .plan-recurring ul { margin: 22px 0 0; grid-template-columns: 1fr 1fr; gap: 12px 32px; }
-    .plan-cta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 32px; margin-top: clamp(28px, 4vw, 44px); padding-top: clamp(28px, 4vw, 44px); border-top: 1.5px solid var(--ink); }
-    .plan-cta p { margin: 0; max-width: 520px; font-weight: 600; }
+    .plan-cta { grid-column: 1 / -1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 18px; margin-top: clamp(28px, 4vw, 44px); padding-top: clamp(28px, 4vw, 44px); border-top: 1.5px solid var(--ink); }
+    .plan-cta p { margin: 0; max-width: 520px; font-weight: 600; font-size: 17px; }
     .plan-cta .btn { margin-top: 0; gap: 24px; }
-    @media (max-width: 820px) { .plan-cta .btn { width: 100%; } }
+    @media (max-width: 820px) { .plan-cta .btn { width: 100%; } .plan-web .plan-side { margin-top: 32px; } }
     @media (max-width: 820px) { .plan-recurring ul { grid-template-columns: 1fr; } }
     @media (max-width: 820px) { .plans { grid-template-columns: 1fr; } .plan--wide { grid-template-columns: 1fr; } .plan--wide ul { margin-top: 28px; } }
 
@@ -331,7 +348,7 @@
       <nav class="nav-links" aria-label="Principal">
         <a href="#servicios">Servicios</a>
         <a href="#trabajos">Trabajos</a>
-        <a href="#precios">Planes</a>
+        <a href="#precios">Plan Web</a>
         <a href="#contacto">Contacto</a>
       </nav>
       <a href="#contacto" class="btn">Hablemos <span class="arrow" aria-hidden="true"><i>↗</i></span></a>
@@ -367,10 +384,10 @@
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>Landing pages</span><span>Mantenimiento mensual</span><span>Sitios web</span><span>Apps</span><span>Sistemas</span><span>Proyectos personalizados</span>
-        <span>Landing pages</span><span>Mantenimiento mensual</span><span>Sitios web</span><span>Apps</span><span>Sistemas</span><span>Proyectos personalizados</span>
-        <span>Landing pages</span><span>Mantenimiento mensual</span><span>Sitios web</span><span>Apps</span><span>Sistemas</span><span>Proyectos personalizados</span>
-        <span>Landing pages</span><span>Mantenimiento mensual</span><span>Sitios web</span><span>Apps</span><span>Sistemas</span><span>Proyectos personalizados</span>
+        <span>Landing pages</span><span>Plan Web</span><span>Sitios web</span><span>Apps</span><span>Sistemas</span><span>Proyectos personalizados</span>
+        <span>Landing pages</span><span>Plan Web</span><span>Sitios web</span><span>Apps</span><span>Sistemas</span><span>Proyectos personalizados</span>
+        <span>Landing pages</span><span>Plan Web</span><span>Sitios web</span><span>Apps</span><span>Sistemas</span><span>Proyectos personalizados</span>
+        <span>Landing pages</span><span>Plan Web</span><span>Sitios web</span><span>Apps</span><span>Sistemas</span><span>Proyectos personalizados</span>
       </div>
     </div>
 
@@ -379,7 +396,7 @@
       <div class="wrap">
         <div class="sec-head reveal">
           <div><span class="mono">(01) — Qué hago</span><h2>Servicios</h2></div>
-          <p>Hoy hago landing pages, sitios web y su mantenimiento. Pronto suman apps, sistemas y proyectos personalizados.</p>
+          <p>Hoy armo landing pages y sitios web con el Plan Web, por una cuota mensual. Pronto suman apps, sistemas y proyectos personalizados.</p>
         </div>
         <div class="services reveal">
           <article class="service">
@@ -395,8 +412,8 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/><path d="M12 8v4l3 2"/></svg>
               <span class="badge badge--on">Disponible</span>
             </div>
-            <h3>Mantenimiento mensual</h3>
-            <p>Me encargo de que tu página siga online, actualizada y funcionando.</p>
+            <h3>Plan Web</h3>
+            <p>Tu página, tu ficha de Google y tus consultas por WhatsApp, todo en una cuota mensual.</p>
           </article>
           <article class="service">
             <div class="service-top">
@@ -466,45 +483,73 @@
     <section class="sec" id="precios">
       <div class="wrap">
         <div class="sec-head reveal">
-          <div><span class="mono">(04) — Cómo trabajo</span><h2>Planes</h2></div>
-          <p>Sin letra chica: primero armamos tu página y después, si querés, la mantengo creciendo mes a mes. El presupuesto lo vemos juntos según tu negocio.</p>
+          <div><span class="mono">(04) — Plan</span><h2>Plan Web</h2></div>
+          <p>Un solo plan, pensado para que tu negocio consiga más consultas sin que tengas que estar pendiente de la web.</p>
         </div>
 
         <div class="plans reveal">
-          <article class="plan plan--wide">
+          <article class="plan plan--wide plan-web">
             <div class="plan-main">
-              <div class="plan-top"><span class="mono">Paso 1 · Al empezar</span><span class="badge">Diseño + publicación</span></div>
-              <h3>Tu página web</h3>
-              <p class="plan-sub">Diseño tu página, la publico y queda lista para recibir clientes. Se paga una sola vez al comenzar.</p>
+              <div class="plan-top"><span class="mono">Suscripción mensual</span><span class="badge">Sin contrato</span></div>
+              <h3>Plan Web</h3>
+              <p class="plan-promise">Que te encuentren en Google y te escriban por WhatsApp, sin pasarte el día contestando lo mismo.</p>
+              <p class="plan-sub">Un pago inicial para arrancar y después una cuota mensual. Sin contrato: te das de baja cuando quieras.</p>
+              <p class="plan-guarantee"><strong>Garantía</strong>Si el primer mes no te convence, te devuelvo el 50% del primer pago.</p>
             </div>
             <div class="plan-side">
+              <span class="plan-label mono">Incluye</span>
               <ul>
-                <li>Diseño a medida de tu marca</li>
-                <li>Adaptada a celular, tablet y PC</li>
-                <li>Botón directo a tu WhatsApp</li>
-                <li>Publicada y lista para compartir</li>
-                <li class="own">La página es 100% tuya, todo a tu nombre</li>
+                <li>Tu página web, pensada primero para el celular.</li>
+                <li>Tus productos o servicios cargados en la página.</li>
+                <li>Botón de WhatsApp en cada producto o servicio, con el mensaje ya escrito.</li>
+                <li>Que te encuentren en Google: armado y optimización de tu ficha de Google (Perfil de Empresa).</li>
+                <li>Pedido de reseñas a tus clientes, con el link de tu ficha.</li>
+                <li>Hosting y dominio incluidos.</li>
+                <li>2 cambios chicos por mes (un texto, una foto, un dato).</li>
               </ul>
             </div>
-            <div class="plan-recurring">
-              <div class="plan-top"><span class="mono">Paso 2 · Todos los meses</span><span class="badge">Opcional</span></div>
-              <h3>Mantenimiento mensual</h3>
-              <p class="plan-sub">Una suscripción mensual con cobro automático por Mercado Pago, sin permanencia mínima: la das de baja cuando quieras. Mantengo tu página actualizada para que siga atrayendo clientes.</p>
+            <div class="plan-recurring plan-excludes">
+              <span class="plan-label mono">No incluye</span>
               <ul>
-                <li>Actualizaciones y cambios de contenido</li>
-                <li>SEO: optimización para aparecer en Google</li>
-                <li>Ads: gestión de campañas de anuncios</li>
-                <li>Tu página siempre online y funcionando</li>
+                <li>La plata de los anuncios.</li>
+                <li>Manejo de redes sociales y contenido.</li>
+                <li>Fotos profesionales.</li>
+                <li>Rediseños o secciones nuevas (se presupuestan aparte).</li>
               </ul>
             </div>
             <div class="plan-cta">
-              <p>¿Querés saber cuánto sale para tu negocio? Lo vemos en una videollamada corta y sin compromiso.</p>
-              <a href="https://wa.me/5493329677182?text=Hola%20Nik%2C%20quiero%20agendar%20una%20videollamada%20para%20hablar%20de%20mi%20p%C3%A1gina." class="btn" target="_blank" rel="noopener">Agendar una videollamada <span class="arrow" aria-hidden="true"><i>↗</i></span></a>
+              <p>Te muestro cómo quedaría tu web, sin costo.</p>
+              <a href="https://wa.me/5493329677182?text=Hola%20Nik%2C%20vi%20tu%20web%20y%20quiero%20consultar%20por%20el%20Plan%20Web." class="btn" target="_blank" rel="noopener">Pedí tu demo gratis <span class="arrow" aria-hidden="true"><i>↗</i></span></a>
             </div>
           </article>
         </div>
+      </div>
+    </section>
 
-        <p class="note"><strong>Modificaciones y extras</strong> (secciones nuevas, cambios de diseño, funciones adicionales) se cotizan aparte.</p>
+    <!-- ===== PREGUNTAS FRECUENTES ===== -->
+    <section class="sec" id="preguntas">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div><span class="mono">(05) — Dudas</span><h2>Preguntas frecuentes</h2></div>
+        </div>
+        <div class="faq reveal">
+          <details>
+            <summary>¿Cuánto sale?</summary>
+            <p>Depende de tu negocio. Escribime y te paso el precio en el día.</p>
+          </details>
+          <details>
+            <summary>¿Hay contrato?</summary>
+            <p>No. Te das de baja cuando quieras, avisando antes del próximo mes.</p>
+          </details>
+          <details>
+            <summary>¿Puedo quedarme con la página?</summary>
+            <p>Sí, consultame.</p>
+          </details>
+          <details>
+            <summary>¿Puedo cambiar cosas?</summary>
+            <p>Sí: tenés 2 cambios chicos por mes incluidos (un texto, una foto, un dato). Los cambios más grandes se presupuestan aparte.</p>
+          </details>
+        </div>
       </div>
     </section>
 
@@ -512,7 +557,7 @@
     <section class="sec dark" id="contacto">
       <div class="wrap contact">
         <div class="reveal">
-          <span class="mono">(05) — Contacto directo</span>
+          <span class="mono">(06) — Contacto directo</span>
           <h2>¿Hablamos?</h2>
           <p class="contact-lead">Contame qué necesitás y te respondo con una propuesta. Sin vueltas.</p>
           <div class="direct" id="direct">
@@ -528,9 +573,7 @@
           <div class="field full">
             <label for="f-plan">Qué necesitás</label>
             <select id="f-plan" name="plan">
-              <option>Pago inicial</option>
-              <option>Mantenimiento mensual (SEO y Ads)</option>
-              <option>Sitio web</option>
+              <option>Plan Web</option>
               <option>Proyecto personalizado</option>
               <option>Todavía no sé, quiero asesoramiento</option>
             </select>
@@ -560,6 +603,6 @@
   </footer>
 
 
-  <script src="assets/app.js?v=2026121101" defer></script>
+  <script src="assets/app.js?v=2026121901" defer></script>
 </body>
 </html>
